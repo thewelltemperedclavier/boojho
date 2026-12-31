@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Boojho to Jaanein</title>
+<meta name="description" content="A Pakistani forehead guessing game. Pick a deck, hold the phone to your forehead and guess the word from your friends' clues.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3125e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boojho">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest">
+<meta property="og:title" content="Boojho to Jaanein">
+<meta property="og:description" content="The Pakistani forehead guessing game: 2,191 cards on cricket, food, dramas, stage, memes and more.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&display=swap">
+<style>
+/* Truck paint: rani pink ground, marigold and teal panels, cream lettering. One palette in every theme. */
+:root{color-scheme:dark;--pink:#b3125e;--deep:#7d0a41;--sun:#ffb61a;--teal:#00717a;--cream:#fff4dc;--red:#d4213a;--ink:#2b0a1c;--go:#157a3c;--pass:#c2440a;
+--show:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--body:"Baloo 2","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--pink);color:var(--cream);font:500 17px/1.4 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+body.playing{overflow:hidden}
+h1,h2,b{font-family:var(--show);font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--cream);outline-offset:3px}
+main{max-width:1180px;margin:auto;padding:max(14px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-left));display:grid;gap:18px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;padding-top:max(32px,env(safe-area-inset-top))}main>header{position:sticky;top:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<style>
+header svg{display:block;width:min(100%,560px);max-height:52vh;margin:0 auto 8px}
+h1{font-size:clamp(34px,10vw,52px);text-align:center}
+header p{max-width:36ch;margin:8px auto 0;text-align:center;text-wrap:balance}
+#share{display:block;margin:20px auto 0;min-height:50px;padding:0 26px;border-radius:14px;background:var(--deep);color:var(--cream);font:400 20px var(--show)}
+</style>
+<svg viewBox="0 0 560 440" role="img" aria-label="A painted truck. Inside, one friend holds a phone to his forehead and the other gives him clues.">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9ece4"/><stop offset="1" stop-color="#4fb5b8"/></linearGradient>
+<clipPath id="win"><rect x="106" y="188" width="348" height="104" rx="10"/></clipPath>
+<g id="fl"><circle r="11" fill="none" stroke="#fff4dc" stroke-width="13" stroke-dasharray="0 11.52" stroke-linecap="round"/><circle r="6.500" fill="#d4213a"/></g>
+<g id="ts"><path d="M0 0v72" stroke="#fff4dc" stroke-width="3"/><circle cy="22" r="10" fill="#d4213a"/><circle cy="43" r="10" fill="#fff4dc"/><circle cy="64" r="10" fill="#00717a"/><path d="M-6 72H6l4 24h-20z" fill="#b3125e"/></g>
+<pattern id="ch" x="88" y="382" width="24" height="38" patternUnits="userSpaceOnUse"><path d="M12 0v13" stroke="#fff4dc" stroke-width="3"/><path d="M12 11C3 18 5 30 12 34c7-4 9-16 0-23z" fill="#ffb61a"/><circle cx="12" cy="24" r="3" fill="#d4213a"/></pattern>
+</defs>
+<circle cx="280" cy="222" r="188" fill="#ffb61a" stroke="#ffb61a" stroke-width="40" stroke-dasharray="0 32.810" stroke-linecap="round"/>
+<ellipse cx="280" cy="424" rx="238" ry="13" fill="#7d0a41"/>
+<rect x="84" y="350" width="64" height="74" rx="16" fill="#2b0a1c"/><rect x="412" y="350" width="64" height="74" rx="16" fill="#2b0a1c"/>
+<path d="M92 150h376v230H92z" fill="#00565d"/>
+<path d="M70 156C70 70 170 14 280 14s210 56 210 142z" fill="#00717a" stroke="#d4213a" stroke-width="16"/>
+<path d="M70 156C70 70 170 14 280 14s210 56 210 142" fill="none" stroke="#fff4dc" stroke-width="7" stroke-dasharray="0 16" stroke-linecap="round"/>
+<use href="#fl" x="280" y="43"/><use href="#fl" x="112" y="126"/><use href="#fl" x="448" y="126"/>
+<path transform="translate(139 124) scale(.56)" fill="#fff4dc" d="M28 37Q20 37 14 34Q8 30 5 24Q2 18 2 8Q2 -1 4 -11Q7 -22 12 -32L16 -31Q13 -24 11 -18Q10 -12 10 -8Q10 -2 12 2Q14 6 17 9Q20 11 24 12Q28 14 34 14Q43 14 49 11Q56 8 60 2Q65 -3 67 -10Q69 -15 70 -25Q71 -35 72 -48L74 -49Q77 -48 80 -48Q82 -48 83 -46Q84 -44 84 -40Q84 -35 82 -32Q80 -29 77 -29H76Q76 -22 74 -14Q73 -6 71 2Q68 9 64 16Q61 22 55 27Q50 32 43 34Q36 37 28 37ZM90 28Q87 26 85 24Q84 23 83 22Q82 21 80 20V19Q81 18 82 16Q84 15 85 13Q87 12 88 10Q89 9 90 8H91Q94 10 95 11Q97 13 98 14Q100 11 102 9Q104 7 105 7H106Q110 9 112 11Q114 14 114 16Q114 18 111 21Q109 24 105 26H104Q102 24 101 23Q100 22 98 21Q96 24 90 28ZM77 -29Q76 -29 74 -29Q73 -30 73 -30V-43Q73 -45 75 -47Q76 -48 80 -48Q86 -48 90 -52Q94 -56 97 -65Q97 -66 98 -66Q98 -67 98 -68L101 -67Q100 -64 100 -63Q100 -62 100 -60Q100 -56 102 -54Q104 -53 107 -53Q112 -53 112 -42Q112 -38 110 -35Q109 -32 107 -31Q105 -30 103 -30Q98 -30 95 -33Q92 -36 92 -42Q92 -43 92 -43Q92 -44 92 -44Q89 -37 85 -33Q81 -29 77 -29ZM122 -77Q119 -80 117 -81Q116 -83 115 -84Q114 -84 112 -86V-86Q113 -88 114 -89Q116 -91 117 -92Q119 -94 120 -95Q121 -97 122 -97H123Q127 -94 129 -92Q132 -90 132 -88Q132 -85 129 -83Q126 -80 122 -77ZM102 -30Q101 -30 99 -32Q98 -34 98 -40Q98 -44 99 -47Q100 -49 102 -51Q104 -53 107 -53Q112 -53 115 -55Q118 -57 120 -62L123 -61Q122 -55 120 -49Q118 -44 116 -39Q113 -35 110 -32Q107 -30 102 -30ZM154 0Q146 0 142 -6Q138 -11 138 -24Q138 -26 138 -29Q138 -31 139 -34Q139 -37 139 -41Q139 -46 140 -52Q140 -60 141 -67Q141 -74 143 -80Q144 -86 147 -92L150 -91Q149 -88 148 -84Q148 -79 147 -72Q146 -66 146 -58Q146 -51 146 -44Q146 -38 146 -34Q147 -30 149 -28Q150 -25 153 -24Q156 -23 159 -23Q161 -23 162 -20Q163 -18 163 -13Q163 -9 162 -6Q161 -3 159 -2Q157 0 154 0ZM185 26Q183 24 181 23Q180 21 179 20Q178 19 176 18V17Q177 16 178 15Q179 13 181 11Q182 10 184 8Q185 7 186 7H187Q191 9 193 12Q195 14 195 16Q195 18 192 21Q190 24 186 26ZM154 0Q152 0 151 -2Q150 -5 150 -10Q150 -13 150 -15Q150 -17 151 -18Q152 -20 153 -20Q154 -25 155 -29Q156 -33 158 -36Q159 -40 161 -43Q164 -48 168 -51Q172 -53 177 -53Q180 -53 184 -52Q193 -50 198 -48Q202 -47 203 -47L204 -44Q203 -43 202 -42Q202 -41 200 -39Q199 -37 196 -33Q188 -21 181 -14Q174 -7 168 -3Q162 0 154 0ZM158 -23H160Q166 -23 172 -24Q177 -25 182 -27Q187 -29 190 -33Q188 -33 187 -34Q186 -34 184 -35Q182 -35 179 -36Q176 -37 173 -37Q170 -37 168 -36Q166 -35 164 -34Q162 -32 161 -30Q160 -27 158 -23ZM225 10 224 7Q229 4 235 1Q240 -2 245 -5Q251 -9 254 -13Q257 -17 258 -21Q256 -20 254 -20Q252 -19 249 -19Q246 -19 244 -20Q241 -22 240 -24Q238 -26 238 -29Q238 -31 239 -33Q239 -35 240 -38L244 -46Q248 -52 253 -52Q258 -52 260 -49Q263 -46 264 -41Q265 -36 265 -31Q265 -26 264 -21Q262 -16 261 -11Q259 -7 257 -4Q255 -1 254 -1Q252 0 249 2Q245 4 241 5Q236 7 232 8Q228 9 225 10ZM270 -93Q268 -95 266 -96Q265 -98 264 -99Q262 -100 261 -101V-102Q262 -103 263 -104Q264 -106 266 -108Q267 -109 269 -111Q270 -112 271 -112H272Q274 -111 276 -109Q277 -108 278 -107Q280 -109 281 -110Q283 -112 284 -113Q285 -114 285 -114H286Q290 -112 293 -109Q295 -107 295 -105Q295 -102 292 -100Q289 -97 286 -94H285Q283 -96 282 -98Q280 -99 279 -100Q277 -96 271 -93ZM258 -24Q256 -24 255 -26Q254 -29 254 -32Q254 -36 256 -38Q257 -41 258 -42Q260 -43 262 -43Q265 -43 267 -44Q269 -45 269 -47Q270 -49 270 -54V-62Q270 -64 271 -67Q271 -70 273 -74Q274 -77 277 -82L280 -81Q279 -79 279 -75Q278 -71 278 -64Q277 -57 275 -50Q274 -43 271 -37Q269 -30 266 -27Q263 -24 258 -24ZM299 9 299 7Q301 6 304 4Q306 3 309 1Q311 0 314 -2Q317 -4 320 -6Q325 -10 328 -14Q332 -17 332 -20Q330 -20 328 -20Q326 -20 324 -20Q322 -20 319 -21Q316 -22 314 -24Q312 -26 312 -29Q312 -31 313 -34Q314 -36 315 -39L319 -47Q322 -53 328 -53Q332 -53 335 -50Q337 -47 338 -42Q340 -37 340 -32Q340 -26 338 -21Q337 -16 335 -12Q333 -8 331 -5Q329 -2 328 -1Q327 0 323 1Q320 3 315 4Q311 6 306 7Q302 9 299 9ZM329 -21Q327 -21 326 -22Q325 -24 325 -26Q325 -30 327 -32Q329 -34 332 -34Q335 -34 339 -35Q343 -35 346 -36Q350 -37 352 -38L357 -54Q361 -66 366 -72Q371 -79 377 -79Q382 -79 384 -76Q385 -74 385 -70Q388 -72 390 -72Q392 -73 394 -73Q398 -73 401 -71Q404 -69 404 -64Q404 -59 401 -54Q399 -49 395 -45Q391 -40 387 -38Q383 -36 380 -34Q376 -33 372 -32Q369 -31 367 -31Q366 -31 364 -30Q363 -30 362 -29Q361 -29 359 -28Q357 -27 354 -26Q350 -24 346 -23Q342 -22 337 -21Q333 -21 329 -21ZM359 -40Q362 -42 366 -44Q369 -46 372 -49Q375 -51 377 -54Q378 -57 378 -60Q378 -61 377 -62Q376 -64 373 -64Q371 -64 368 -62Q366 -61 364 -55Q362 -50 359 -40ZM375 -43Q377 -43 379 -44Q381 -44 383 -45Q386 -46 389 -48Q392 -50 394 -52Q396 -54 396 -55Q396 -57 393 -58Q391 -59 389 -59Q385 -59 383 -58Q382 -54 380 -50Q378 -46 375 -43ZM428 -45Q426 -47 424 -48Q423 -50 422 -51Q421 -52 419 -53V-54Q420 -55 421 -56Q422 -58 424 -60Q425 -61 427 -63Q428 -64 429 -64H430Q434 -62 436 -60Q438 -57 438 -55Q438 -53 435 -50Q433 -47 429 -45ZM384 -65Q383 -65 383 -66Q382 -66 382 -67Q382 -68 382 -69Q383 -70 383 -70Q385 -73 388 -75Q391 -77 395 -79Q398 -80 401 -82Q405 -83 409 -85Q413 -86 416 -87Q420 -88 422 -89Q424 -90 427 -91Q429 -91 430 -92Q432 -92 432 -92Q429 -94 426 -94Q424 -95 421 -95Q418 -96 415 -96Q412 -96 409 -95Q407 -95 405 -94Q404 -93 402 -91L399 -92Q402 -99 405 -103Q409 -108 413 -109Q417 -111 422 -111Q424 -111 427 -111Q430 -110 434 -110Q437 -109 441 -108Q445 -107 448 -105L448 -104Q446 -97 442 -94Q438 -90 435 -88Q434 -88 432 -87Q429 -86 426 -85Q422 -83 419 -82Q416 -81 414 -80Q407 -78 403 -77Q398 -75 396 -74Q393 -73 391 -72Q390 -71 389 -70Q388 -67 386 -66Q385 -65 384 -65ZM445 10 444 7Q449 4 454 1Q459 -2 465 -5Q470 -9 474 -13Q477 -17 478 -21Q476 -20 473 -20Q471 -19 469 -19Q466 -19 463 -20Q461 -22 459 -24Q458 -26 458 -29Q458 -31 458 -33Q459 -35 460 -38L464 -46Q467 -52 473 -52Q477 -52 480 -49Q483 -46 484 -41Q485 -36 485 -31Q485 -26 483 -21Q482 -16 480 -11Q478 -7 476 -4Q475 -1 473 -1Q472 0 469 2Q465 4 461 5Q456 7 452 8Q448 9 445 10ZM491 28Q489 26 487 24Q486 23 485 22Q484 21 482 20V19Q483 18 484 16Q486 15 487 13Q489 11 490 10Q491 9 492 8H493Q497 11 499 13Q501 15 501 18Q501 20 499 23Q496 26 492 28ZM478 -24Q476 -24 475 -26Q474 -29 474 -32Q474 -36 475 -38Q476 -41 478 -42Q480 -43 481 -43Q485 -43 486 -44Q488 -45 489 -47Q490 -49 490 -54V-62Q490 -64 490 -67Q491 -70 492 -74Q494 -77 497 -82L499 -81Q499 -79 498 -75Q498 -71 497 -64Q496 -57 495 -50Q494 -43 491 -37Q488 -30 485 -27Q482 -24 478 -24Z"/>
+<rect x="62" y="150" width="436" height="24" rx="6" fill="#d4213a"/><path d="M68 162h424" stroke="#ffb61a" stroke-width="12" stroke-dasharray="10 8"/>
+<rect x="98" y="180" width="364" height="120" rx="16" fill="#2b0a1c"/><rect x="106" y="188" width="348" height="104" rx="10" fill="url(#gl)"/>
+<g clip-path="url(#win)">
+<path d="M200 188h50l-60 104h-50zM430 188h20l-60 104h-20z" fill="#fff" opacity=".28"/>
+<path d="M151 292c-6-62 6-86 37-86s43 24 37 86z" fill="#2b0a1c"/>
+<path d="M124 300c0-26 26-36 64-36s64 10 64 36z" fill="#d4213a"/><path d="M166 262c6 14 38 14 44 0l10 8c-14 20-50 20-64 0z" fill="#fff4dc"/>
+<circle cx="188" cy="238" r="27" fill="#b9774a"/><path d="M160 236c0-22 14-30 28-30s28 8 28 30c-14-2-26-8-32-16-4 8-12 14-24 16z" fill="#2b0a1c"/>
+<path d="M174 239q5-6 10 0M193 239q5-6 10 0" stroke="#2b0a1c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M177 247h22c0 15-22 15-22 0z" fill="#fff"/>
+<path d="M240 296l34-42" stroke="#b9774a" stroke-width="13" stroke-linecap="round"/><path d="M274 254l10-10" stroke="#b9774a" stroke-width="7" stroke-linecap="round"/>
+<path d="M294 304c0-28 26-36 66-36s66 8 66 36z" fill="#b3125e"/><path d="M350 266h20l-10 18z" fill="#c98a5b"/>
+<circle cx="360" cy="246" r="28" fill="#c98a5b"/><path d="M331 246c-3-26 12-36 29-36s32 10 29 36c-3-6-5-12-5-18h-48c0 6-2 12-5 18z" fill="#2b0a1c"/>
+<circle cx="350" cy="248" r="3.600" fill="#2b0a1c"/><circle cx="370" cy="248" r="3.600" fill="#2b0a1c"/><path d="M343 262q9-9 17-2 8-7 17 2-9 7-17 1-8 6-17-1z" fill="#2b0a1c"/>
+<path d="M418 300l-16-66" stroke="#b3125e" stroke-width="18" stroke-linecap="round"/>
+<rect x="316" y="200" width="88" height="40" rx="8" fill="#2b0a1c"/><rect x="321" y="205" width="78" height="30" rx="4" fill="#d4213a"/>
+<text x="360" y="228" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="22" fill="#fff4dc">Nihari</text>
+<circle cx="404" cy="222" r="10" fill="#c98a5b"/>
+</g>
+<rect x="92" y="304" width="376" height="50" fill="#d4213a"/><path d="M92 308h376" stroke="#ffb61a" stroke-width="4"/>
+<circle cx="126" cy="330" r="18" fill="#fff4dc" stroke="#ffb61a" stroke-width="6"/><circle cx="434" cy="330" r="18" fill="#fff4dc" stroke="#ffb61a" stroke-width="6"/>
+<g><use href="#fl" x="182" y="330"/><use href="#fl" x="231" y="330"/><use href="#fl" x="280" y="330"/><use href="#fl" x="329" y="330"/><use href="#fl" x="378" y="330"/></g>
+<rect x="74" y="352" width="412" height="30" rx="8" fill="#fff4dc"/><path d="M86 367h388" stroke="#00717a" stroke-width="16" stroke-dasharray="14 12"/>
+<rect x="88" y="382" width="384" height="38" fill="url(#ch)"/>
+<rect x="214" y="345" width="132" height="44" rx="7" fill="#ffb61a" stroke="#2b0a1c" stroke-width="4"/><text x="280" y="377" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="27" fill="#2b0a1c">PAK 1947</text>
+<use href="#ts" x="56" y="170"/><use href="#ts" x="504" y="170"/>
+</svg>
+<h1>Boojho to Jaanein</h1>
+<p>Hold the phone to your forehead while your friends give you clues. Tilt down if you get it, up to pass.</p>
+</header>
+<section aria-label="Decks">
+<style>
+.deck{position:relative;width:100%;min-height:150px;padding:18px 16px 14px;border-radius:16px;background:var(--sun);color:var(--ink);text-align:left;display:grid;grid-template-rows:56px 1fr auto;gap:8px;box-shadow:0 5px 0 var(--deep)}
+.deck::before{content:"";position:absolute;inset:6px;border:3px dotted currentColor;border-radius:11px;opacity:.5;pointer-events:none}
+.deck:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+.deck svg{width:56px;height:56px;padding:6px;border-radius:50%;background:var(--cream)}
+.deck b{font-size:22px;align-self:end}
+.deck small{font-size:15px;font-weight:700}
+.all{background:var(--red);color:var(--cream);grid-template:auto auto/56px 1fr;min-height:0;align-items:center;column-gap:14px;row-gap:0;margin-bottom:14px}
+.all svg{grid-row:1/3}.all b{font-size:28px}.all small{align-self:start}
+#played{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:7px 7px 7px 16px;border-radius:14px;background:var(--deep);font-size:16px;line-height:1.3}
+#played span{flex:1}
+#played button{min-height:44px;padding:0 16px;border-radius:9px;background:var(--cream);color:var(--ink);font-weight:700;flex:none}
+#decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#decks .deck:nth-child(4n+2),#decks .deck:nth-child(4n+3){background:var(--teal);color:var(--cream)}
+@media(min-width:620px){#decks{grid-template-columns:repeat(6,minmax(0,1fr))}#decks .deck{grid-column:span 2}#decks .deck:nth-last-child(-n+2){grid-column:span 3}#decks .deck:nth-child(n){background:var(--sun);color:var(--ink)}#decks .deck:nth-child(2n){background:var(--teal);color:var(--cream)}}
+</style>
+<button class="deck all" data-d="mix"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13" fill="none" stroke="#b3125e" stroke-width="15" stroke-dasharray="0 13.610" stroke-linecap="round"/><circle cx="24" cy="24" r="8" fill="#ffb61a"/></svg><b>Everything</b><small></small></button>
+<div id="played" hidden><span role="status"></span><button id="wipe"></button></div>
+<div id="decks"></div>
+<button id="share">Share this game</button>
+</section>
+</main>
+
+<dialog id="sheet" aria-labelledby="dname">
+<style>
+#sheet{border:0;padding:20px max(18px,4vw) max(22px,env(safe-area-inset-bottom));margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:94dvh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:24px 24px 0 0}
+@media(min-width:620px){#sheet{margin:auto;border-radius:24px;padding:24px 28px}}
+#sheet::backdrop{background:#2b0a1cc4}
+#sheet :focus-visible{outline-color:var(--ink)}
+#sheet form{display:grid;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h2{font-size:32px}
+#dleft{display:flex;align-items:center;flex-wrap:wrap;font-weight:700;font-size:16px}
+#dleft button{min-height:44px;margin:-9px 0;padding:0 10px;background:none;color:var(--pink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.x{width:44px;height:44px;border-radius:50%;background:none;display:grid;place-items:center;flex:none}
+.x::before{content:"";width:22px;height:22px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;text-align:center;font-weight:700;font-size:15px;line-height:1.2}
+.how li{display:grid;gap:6px;justify-items:center;align-content:start}
+.how svg{width:100%;border-radius:12px;background:var(--teal)}
+.how li:nth-child(2) svg{background:var(--go)}.how li:nth-child(3) svg{background:var(--pass)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}
+legend{float:left;padding:0;font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#f0dcb4;border-radius:12px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:700;cursor:pointer}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--cream)}
+.seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+#note{font-size:16px;line-height:1.35}
+.big{min-height:58px;border-radius:16px;background:var(--red);color:var(--cream);font:400 26px var(--show)}
+#copy{min-height:48px;border-radius:12px;background:var(--teal);color:var(--cream);font-weight:700}
+#link{font:16px var(--body);width:100%;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+</style>
+<form method="dialog">
+<div class="top"><div><h2 id="dname">Cricket</h2><p id="dleft"><span role="status"></span><button type="button" id="dwipe"></button></p></div><button class="x" value="close" aria-label="Close"></button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="hd"><path d="M34 74c0-10 6-14 14-14s16 4 16 14z" fill="#ffb61a"/><path d="M42 54h12v12H42z" fill="#b9774a"/><circle cx="48" cy="40" r="18" fill="#c98a5b"/><path d="M65 38l6 8-7 1z" fill="#c98a5b"/><path d="M30 44c-4-18 6-26 19-26 8 0 13 3 15 8-10-1-18 2-22 8-1 6-5 9-12 10z" fill="#2b0a1c"/><circle cx="58" cy="41" r="2.400" fill="#2b0a1c"/><path d="M56 51q5 1 8-2" stroke="#2b0a1c" stroke-width="2.400" fill="none" stroke-linecap="round"/><rect x="65" y="8" width="8" height="28" rx="3" fill="#2b0a1c"/><rect x="71" y="11" width="3" height="22" rx="1.500" fill="#fff4dc"/></g></defs></svg>
+<ul class="how" id="howtilt">
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><use href="#hd"/></svg>Sideways on your forehead</li>
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(38 48 62)"><use href="#hd"/></g></svg>Tilt down: got it</li>
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(-34 48 62)"><use href="#hd"/></g></svg>Tilt up: pass</li>
+</ul>
+<p id="howtap" hidden>The person giving clues holds the phone, sees the word and taps Correct or Pass. The guesser doesn't look.</p>
+<fieldset><legend>Answer by</legend><div class="seg"><label><input type="radio" name="mode" id="m-tilt" value="tilt">Tilt</label><label><input type="radio" name="mode" id="m-tap" value="tap">Tap</label></div></fieldset>
+<fieldset><legend>Round</legend><div class="seg"><label><input type="radio" name="secs" id="s-60" value="60">60 sec</label><label><input type="radio" name="secs" id="s-90" value="90">90 sec</label><label><input type="radio" name="secs" id="s-120" value="120">2 min</label></div></fieldset>
+<fieldset><legend>Sound</legend><div class="seg"><label><input type="radio" name="snd" id="n-on" value="1">On</label><label><input type="radio" name="snd" id="n-off" value="">Off</label></div></fieldset>
+<p id="note" role="status"></p>
+<button type="button" id="copy" hidden>Copy link for Safari</button>
+<input id="link" hidden readonly aria-label="Link to this game">
+<button type="button" class="big" id="start">Start</button>
+</form>
+</dialog>
+
+<section id="stage" hidden tabindex="-1" aria-label="Round in play">
+<style>
+#stage{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);position:fixed;inset:0;z-index:5;background:var(--pink);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
+#stage[data-p=wait],#stage[data-p=count]{background:var(--teal)}
+#stage[data-p=yes]{background:var(--go)}
+#stage[data-p=no]{background:var(--pass)}
+#stage[data-p=over]{background:var(--red)}
+#box{position:absolute;left:50%;top:50%;padding:16px 26px 20px;display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:6px}
+#box::before{content:"";position:absolute;inset:7px;border:5px dotted var(--sun);border-radius:18px;pointer-events:none}
+#bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-family:var(--show);font-size:34px;line-height:1}
+#clock{color:var(--sun);min-width:2.200em;text-align:center;border-radius:12px;padding:4px 10px}
+.late #clock{background:var(--ink);color:var(--cream)}
+#tally{justify-self:end;font-size:24px}
+#word{display:grid;align-items:center;text-align:center}
+#word b{display:block;width:100%;line-height:1.02;text-wrap:balance}
+#hint{text-align:center;font-weight:700;font-size:19px;min-height:1.400em}
+#now{display:none;margin:6px auto 0;min-height:44px;padding:0 22px;border-radius:12px;background:#00565d;color:var(--cream);font-weight:700;position:relative}
+#stage[data-p=wait] #now{display:block}
+#taps{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+#taps button{height:clamp(68px,24vh,170px);border-radius:16px;font:400 clamp(24px,6vw,34px) var(--show);color:var(--cream);background:var(--pass);touch-action:none}
+#taps #yes{background:var(--go)}
+#stage[data-p=count] #taps,#stage[data-p=over] #taps{visibility:hidden}
+</style>
+<div id="box">
+<div id="bar"><button class="x" id="quit" aria-label="End round"></button><span id="clock">60</span><span id="tally"></span></div>
+<div id="word" aria-live="polite"><b></b></div>
+<div><p id="hint"></p><button id="now">Start now</button><div id="taps"><button id="no">Pass</button><button id="yes">Correct</button></div></div>
+</div>
+</section>
+
+<section id="results" hidden aria-label="Results">
+<style>
+#results{position:fixed;inset:0;z-index:4;background:var(--teal);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.in{overflow:auto;padding:max(26px,env(safe-area-inset-top)) max(20px,5vw,env(safe-area-inset-right)) 20px max(20px,5vw,env(safe-area-inset-left));width:100%;max-width:900px;margin:auto;height:100%}
+#results h2{font-size:clamp(40px,11vw,64px);margin:2px 0 16px}
+#list{list-style:none;margin:0;padding:0;columns:2 270px;column-gap:28px}
+#list li{break-inside:avoid;display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dotted #ffffff40;font-size:19px;font-weight:700;line-height:1.2}
+#list li:not(.ok){font-weight:500;color:#cfe9e4}
+#list small{font-size:14px;font-weight:500}
+#list svg{width:26px;height:26px;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke:#cfe9e4}
+#list .ok svg{stroke:var(--sun)}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px max(20px,5vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,5vw,env(safe-area-inset-left));background:#00565d}
+.foot button{min-height:56px;border-radius:14px;font:400 21px var(--show);background:var(--sun);color:var(--ink)}
+.foot button+button{background:var(--cream)}
+</style>
+<div class="in"><p id="rname"></p><h2 id="score"></h2><ul id="list"></ul></div>
+<div class="foot"><button id="again">Play again</button><button id="home">Change deck</button></div>
+</section>
+
+<script>
+{
+const LINK=location.href.split('#')[0];
+// Every deck: id, name, cards split by "|". Add or remove cards freely.
+const decks=[
+['cricket','Cricket',`Wasim Akram|Waqar Younis|Javed Miandad|Inzamam-ul-Haq|Shahid Afridi|Shoaib Akhtar|Saeed Anwar|Saqlain Mushtaq|Abdul Qadir|Hanif Mohammad|Zaheer Abbas|Fazal Mahmood|Imran Khan|Younis Khan|Misbah-ul-Haq|Mohammad Yousuf|Abdul Razzaq|Moin Khan|Kamran Akmal|Umar Akmal|Umar Gul|Saeed Ajmal|Mohammad Hafeez|Shoaib Malik|Sarfaraz Ahmed|Babar Azam|Shaheen Afridi|Mohammad Rizwan|Naseem Shah|Haris Rauf|Fakhar Zaman|Shadab Khan|Mohammad Amir|Hasan Ali|Saim Ayub|Salman Ali Agha|Sana Mir|Fatima Sana|Fawad Alam's stance|Chacha Iftikhar|Ramiz Raja|Chacha Cricket|1992 World Cup|2009 T20 World Cup|2017 Champions Trophy final|Miandad's last-ball six|Miandad's frog jumps|Wasim's two magic balls|Cornered tigers|Misbah's scoop shot|152 for 0|Naseem Shah's two sixes|Fakhar Zaman's 210|37-ball hundred|Bumrah's no-ball|Inzamam run out|Generator celebration|Afridi's celebration|Rawalpindi Express|Boom Boom|Sultan of Swing|Reverse swing|Doosra|Googly|Yorker|Cover drive|Hat-trick|Golden duck|Third umpire|Super Over|Net run rate|Nightwatchman|Tape ball|One tip, one hand|Toss|Match called off for rain|Gaddafi Stadium|National Stadium, Karachi|Pindi Stadium|Sharjah|Lahore Qalandars|Karachi Kings|Peshawar Zalmi|Islamabad United|Quetta Gladiators|Multan Sultans|Hyderabad Kingsmen|Rawalpindiz|Pakistan vs India|Mauka Mauka|Qudrat ka nizam|Sarfraz Nawaz|Majid Khan|Mushtaq Ahmed|Aaqib Javed|Rashid Latif|Aamer Sohail|Imran Nazir|Ahmed Shehzad|Wahab Riaz|Mohammad Asif|Sohail Tanvir|7-foot Mohammad Irfan|Azhar Ali|Yasir Shah|Imam-ul-Haq|Shan Masood|Abrar Ahmed|Sahibzada Farhan|Sufiyan Muqeem|Usman Tariq's bowling action|Bismah Maroof|Nida Dar|Aleem Dar|Mohsin Naqvi|Najam Sethi|Darren Sammy|Mike Hesson|Zainab Abbas|Rana Fawad of the Qalandars|Disappointed Pakistani fan|Misbah's push-ups at Lord's|Shaheen gets Rohit first ball|Hasan Ali's dropped catch|Kohli's six off Haris Rauf|Losing to the USA|Losing to Zimbabwe by one run|Afridi bites the ball|Saeed Anwar's 194|Hanif Mohammad's 337|Shadab and Rauf's last-wicket chase|The missing Asia Cup trophy|No-handshake match|King kar lega|Boys played well|Tum Jeeto Ya Haaro|Ab Khel Jamay Ga|Yet another PCB chairman|Retirement U-turn|Batting collapse|LBW|DRS review|Duckworth-Lewis|Free hit|Reverse sweep|Maiden over|Pitch report|Powerplay|Baby over|Ball in the neighbour's house|Bricks for stumps|The boy who owns the bat|Last man batting alone|Crowd outside the TV shop|Multan Cricket Stadium`],
+['history','History and legends',`Quaid-e-Azam|Allama Iqbal|Fatima Jinnah|Liaquat Ali Khan|Sir Syed Ahmad Khan|Chaudhry Rahmat Ali|Begum Ra'ana Liaquat Ali Khan|Ayub Khan|Zulfikar Ali Bhutto|Zia-ul-Haq|Benazir Bhutto|Nawaz Sharif|Pervez Musharraf|Lord Mountbatten|14 August 1947|23 March 1940|Lahore Resolution|Partition|Radcliffe Line|Two-Nation Theory|Jinnah's Fourteen Points|Khilafat Movement|Muslim League|Simon Commission|Round Table Conferences|Objectives Resolution|One Unit|1973 Constitution|Simla Agreement|Tashkent Declaration|Indus Waters Treaty|Martial law|Defence Day|Nishan-e-Haider|Major Aziz Bhatti|Rashid Minhas|M. M. Alam|Captain Karnal Sher Khan|Youm-e-Takbeer|Kargil|Lawyers' Movement|Long march|Kalabagh Dam|Tarbela Dam|CPEC|Qaumi tarana|Jinnah cap|Roti, kapra aur makaan|Mohenjo-daro|The Priest-King|The Dancing Girl|Harappa|Gandhara|Alexander and Porus|Muhammad bin Qasim|Mahmud of Ghazni|Sher Shah Suri|Grand Trunk Road|Emperor Babur|Emperor Akbar|Emperor Jahangir|Empress Noor Jahan|Shah Jahan|Aurangzeb|Anarkali|Bahadur Shah Zafar|Tipu Sultan|Ranjit Singh|Bhagat Singh|War of 1857|East India Company|Koh-i-Noor|Heer Ranjha|Sohni Mahiwal|Sassi Punnu|Mirza Sahiban|Umar Marvi|Dulla Bhatti|Iskander Mirza|Khawaja Nazimuddin|Huseyn Shaheed Suhrawardy|Yahya Khan|Sheikh Mujibur Rahman|East Pakistan|Ghulam Ishaq Khan|Yousaf Raza Gilani|Iftikhar Chaudhry|Marka-e-Haq|Mahatma Gandhi|Jawaharlal Nehru|Maulana Mohammad Ali Jauhar|Bi Amma|Bacha Khan|Allahabad Address|Lucknow Pact|Cripps Mission|Quit India Movement|Partition of Bengal|Aligarh Movement|Jallianwala Bagh|Mangal Pandey|Rani of Jhansi|Mir Jafar|Battle of Plassey|Battle of Panipat|Emperor Humayun|Dara Shikoh|Mumtaz Mahal|Birbal|Tansen|Peacock Throne|Nadir Shah|Ahmad Shah Abdali|Shahab-ud-Din Ghori|Razia Sultan|Raja Dahir|Ashoka|Genghis Khan|Khushal Khan Khattak|Siachen|Captain Muhammad Sarwar|Major Shabbir Sharif|Lalak Jan|Pakistan Steel Mills|Mangla Dam|1974 Islamic Summit|Zia's plane crash|Buying Gwadar from Oman|Karachi as the capital|Quaid's 11 August speech|Quaid's face on the banknote|Noori Jam Tamachi|Momal Rano|Laila Majnu|Shirin Farhad|Kaidu, Heer's uncle|Yusuf Khan Sherbano|Saif-ul-Malook and the fairy`],
+['food','Food and drink',`Biryani|Aloo in the biryani|Elaichi in the biryani|Nihari|Haleem|Paye|Chicken karahi|Chapli kabab|Seekh kabab|Shami kabab|Bun kabab|Sajji|Kabuli pulao|Yakhni pulao|Chicken tikka|Malai boti|Behari kabab|Katakat|Paratha roll|Halwa puri|Aloo paratha|Chai paratha|Roghni naan|Sheermal|Daal chawal|Karhi pakora|Saag and makki ki roti|Aloo gosht|Aloo keema|Karela|Tinday|Bhindi|Achar gosht|Murgh cholay|Khichri|Gol gappay|Dahi bhallay|Samosa chaat|Fruit chaat|Pakoray|Shakarkandi|Bhutta|Moong phali|Chilgozay|Gajak|Falooda|Kulfi|Gola ganda|Lassi|Ganne ka ras|Limo pani|Sattu|Kashmiri chai|Doodh patti|Karak chai|Qehwa|Gulab jamun|Jalebi|Barfi|Ras malai|Kheer|Gajar ka halwa|Multani sohan halwa|Zarda|Shahi tukray|Nankhatai|Cake rusk|Chicken patties|Cream roll|Pineapple cake|Chicken corn soup|Chicken Manchurian|Zinger burger|Shawarma|Lahori fried fish|Chaunsa mango|Sindhri mango|Anwar Ratol|Kinnow|Jamun|Falsa|Aam ka achar|Raita|Desi ghee|Himalayan pink salt|Sunday nashta|Lahore vs Karachi food|Korma|Nargisi kofta|Lahori chargha|Mutton chops|Reshmi kabab|Chicken handi|White karahi|Dumpukht|Charsi tikka|Mantu|Chapshuro|Sindhi biryani|Tahari|Chana pulao|Nalli nihari|Maghaz|Kapooray|Daal maash|Keema naan|Kulcha|Taftan|Bakarkhani|Tandoor|Aloo palak|Baingan ka bharta|Shaljam gosht|Mooli paratha|Choori|Panjeeri|Bhunay chanay|Rewari|Nimco|Papar|Meetha paan|Kachori|Rabri|Habshi halwa|Sooji ka halwa|Firni|Peshawari ice cream|Mango shake|Sardai|Skanjabeen|Tukh malanga|Gurr wali chai|Haldi doodh|Broast|Club sandwich|Anday wala burger|Chicken tikka pizza|Loaded fries|Hot and sour soup|Egg fried rice|Podina chutney|Amrood with masala|Loquat|Langra mango|Tarbooz|Hunza apricots|The leg piece|The last samosa on the plate|Deg`],
+['places','Places',`Minar-e-Pakistan|Badshahi Mosque|Lahore Fort|Shalimar Gardens|Anarkali Bazaar|Liberty Market|Wagah Border|Data Darbar|Wazir Khan Mosque|Walled City of Lahore|Lahore Food Street|Mazar-e-Quaid|Sea View|Mohatta Palace|Empress Market|Frere Hall|Tariq Road|Zainab Market|Burns Road|Do Darya|Teen Talwar|Shahrah-e-Faisal|Lyari|Habib Bank Plaza|Hawke's Bay|Faisal Mosque|Margalla Hills|Daman-e-Koh|Centaurus Mall|Pakistan Monument|D-Chowk|Raja Bazaar|Murree|Mall Road|Nathia Gali|Naran|Lake Saif-ul-Malook|Babusar Top|Hunza|Attabad Lake|Baltit Fort|Khunjerab Pass|Karakoram Highway|Skardu|Shangrila Resort|Deosai|Fairy Meadows|Nanga Parbat|K2|Rakaposhi|Passu Cones|Swat|Malam Jabba|Chitral|Kalash Valley|Shandur polo ground|Neelum Valley|Khyber Pass|Qissa Khwani Bazaar|Takht-i-Bahi|Taxila|Rohtas Fort|Khewra Salt Mine|Katas Raj|Kartarpur|Faisalabad Clock Tower|Sialkot|Multan|Bahawalpur|Derawar Fort|Cholistan|Tharparkar|Makli|Sehwan Sharif|Gorakh Hill|Ranikot Fort|Keenjhar Lake|Sukkur Barrage|Quetta|Ziarat Residency|Hanna Lake|Gwadar|Princess of Hope|Kund Malir|Bolan Pass|Changa Manga|M2 motorway|Bhera rest area|Bahria Town's Eiffel Tower|Jackson Heights|Bradford|Shah Rukn-e-Alam's shrine|Noor Mahal|Uch Sharif|Hiran Minar|Nankana Sahib|Jahangir's Tomb|Sheesh Mahal|Lahore Museum|Zamzama Gun|MM Alam Road|Emporium Mall|Ichhra Bazaar|Kalma Chowk|Lahore Zoo|Cooco's Den|Clifton|Dolmen Mall|Port Grand|Boat Basin|Nazimabad|Orangi Town|Numaish|Sohrab Goth|I. I. Chundrigar Road|Turtle Beach|Rawal Lake|Lok Virsa|Monal|Faizabad Interchange|Trail 3|Lal Haveli|Adiala Jail|Ayubia|Abbottabad|Arang Kel|Kumrat Valley|Kalam|Satpara Lake|Altit Fort|Hussaini Suspension Bridge|Gilgit|Baltoro Glacier|Lowari Tunnel|Bala Hisar Fort|Torkham|Attock Fort|Makran Coastal Highway|Astola Island|Chaman|Thatta|Kot Diji Fort|Larkana|Hyderabad|Umerkot|Soon Valley|Kallar Kahar|Gujranwala|Sargodha|Jhelum|Chiniot|Kasur|Toba Tek Singh|Raiwind|Southall|Birmingham|Mississauga|Dubai`],
+['people','Famous names',`Abdul Sattar Edhi|Bilquis Edhi|Malala Yousafzai|Dr Abdus Salam|Dr A. Q. Khan|Dr Ruth Pfau|Arfa Karim|Asma Jahangir|Imran Khan|Nawaz Sharif|Benazir Bhutto|Asif Ali Zardari|Bilawal Bhutto|Maryam Nawaz|Shehbaz Sharif|Sheikh Rasheed|Maulana Fazlur Rehman|Jahangir Khan|Jansher Khan|Arshad Nadeem|Aisam-ul-Haq|The Great Gama|Samina Baig|Ali Sadpara|Sohail Abbas|Samiullah Khan|Amir Khan the boxer|Arslan Ash|Sumail Hassan|Faiz Ahmed Faiz|Saadat Hasan Manto|Ahmed Faraz|Parveen Shakir|Habib Jalib|Jaun Elia|Ashfaq Ahmed|Bano Qudsia|Ibn-e-Insha|Ibn-e-Safi|Mushtaq Ahmad Yusufi|Umera Ahmed|Bulleh Shah|Shah Abdul Latif Bhittai|Waris Shah|Mohsin Hamid|Bapsi Sidhwa|Sadequain|Gulgee|Sharmeen Obaid-Chinoy|Muniba Mazari|Nergis Mavalvala|Atif Mian|Zubaida Apa|Chef Zakir|Tariq Aziz|Moin Akhtar|Anwar Maqsood|Umer Sharif|Fahad Mustafa|Nida Yasir|Sahir Lodhi|Waqar Zaka|Meera|HSY|Maria B|Junaid Jamshed|Irfan Junejo|Mooroo|Zaid Ali|Taher Shah|Chahat Fateh Ali Khan|Arshad Khan Chaiwala|Zayn Malik|Riz Ahmed|Kumail Nanjiani|Sadiq Khan|Shahid Khan of the Jaguars|Lina Khan|Arooj Aftab|Ms. Marvel|Field Marshal Asim Munir|General Bajwa|Raheel Sharif|DG ISPR|Ishaq Dar|Shah Mahmood Qureshi|Rana Sanaullah|Fawad Chaudhry|Hina Rabbani Khar|Jemima Khan|Malik Riaz|Hamid Mir|Sohail Warraich|Iqrar ul Hassan|Shahzeb Khanzada|Aftab Iqbal|Javed Chaudhry|Qasim Ali Shah|Tabish Hashmi|Ahmed Ali Butt|Momin Saqib|Ducky Bhai|Rajab Butt|Jannat Mirza|Shahveer Jafry|Ali Gul Pir|Mathira|Veena Malik|Nadia Khan|Ayyan Ali|Vaneeza Ahmad|Zia Mohyeddin|Dr Adib Rizvi|Hakim Said|Dr Samar Mubarakmand|Namira Salim|Yasmeen Lari|Mirza Ghalib|Josh Malihabadi|Hafeez Jalandhari|Munir Niazi|Nasir Kazmi|Amjad Islam Amjad|Tehzeeb Hafi|Mustansar Hussain Tarar|Fatima Surayya Bajia|Haseena Moin|Khalil-ur-Rehman Qamar|Nimra Ahmed|Kamila Shamsie|Fatima Bhutto|Humza Yousaf|Mishal Husain|Hashim Khan|Hassan Sardar|Shahbaz Ahmed Senior|Naseem Hameed|Naila Kiani|Shehroze Kashif|Inam Butt`],
+['screen','Dramas, films and TV',`Dhoop Kinare|Tanhaiyaan|Ankahi|Waris|Andhera Ujala|Alif Noon|Fifty Fifty|Ainak Wala Jin|Zakoota Jin|Bil Batori|Sona Chandi|Aangan Terha|Khuda Ki Basti|Alpha Bravo Charlie|Dhuwan|Guest House|Family Front|Neelam Ghar|Kasauti|Uncle Sargam|Loose Talk|Bulbulay|Quddusi Sahab Ki Bewah|Humsafar|Zindagi Gulzar Hai|Meri Zaat Zarra-e-Benishan|Dastaan|Pyarey Afzal|Udaari|Suno Chanda|Ehd-e-Wafa|Mere Paas Tum Ho|Parizaad|Khuda Aur Mohabbat|Tere Bin|Ishq Murshid|Kabhi Main Kabhi Tum|Meri Zindagi Hai Tu|Dar-e-Nijaat|Mitti De Baway|Ertugrul|Mera Sultan|Maula Jatt|Noori Natt|The Legend of Maula Jatt|Armaan|Aina|Chooriyan|Khuda Kay Liye|Bol|Waar|Na Maloom Afraad|Jawani Phir Nahi Ani|Punjab Nahi Jaungi|Teefa in Trouble|Joyland|The Glassworker|Burka Avenger|3 Bahadur|Commander Safeguard|Sultan Rahi|Waheed Murad|Nadeem Baig|Shabnam|Babra Sharif|Rangeela|Shaan|Saima|Reema|Fawad Khan|Mahira Khan|Humayun Saeed|Hania Aamir|Saba Qamar|Sajal Aly|Yumna Zaidi|Wahaj Ali|Bushra Ansari|Marina Khan|Nauman Ijaz|Hamza Ali Abbasi|Jeeto Pakistan|Hasb-e-Haal|Khabarnaak|PTV Khabarnama|Breaking news|Morning show|Lollywood|Gandasa|The drama serial slap|Evil saas|Parchaiyan|Samundar|Dehleez|Taleem-e-Balighan|Studio Dhai|Such Gup|Marvi|Chand Grehan|Raahein|Kaliyan|Masi Museebtay|Boota from Toba Tek Singh|Hamoon Jadugar|Nastoor Jin|Qabacha|Doli Ki Aayegi Baraat|Malaal|Shehr-e-Zaat|Sadqay Tumhare|Diyar-e-Dil|Ranjha Ranjha Kardi|Pyar Ke Sadqay|Sinf-e-Aahan|Kaisi Teri Khudgharzi|Kabli Pulao, the drama|Zard Patton Ka Bunn|Case No. 9|Humrahi|Zanjeerain|Muamma|Jo Bachay Hain Sang Samait Lo|Khirad and Ashar|Zaroon and Kashaf|Mustafa and Sharjeena|Murtasim Khan|Bhola|Momo from Bulbulay|Wrong No.|Actor in Law|Laal Kabootar|Parey Hut Love|London Nahi Jaunga|Quaid-e-Azam Zindabad|Main Hoon Shahid Afridi|Khamosh Pani|Love Guru|Neelofar|Qavi Khan|Rahat Kazmi|Talat Hussain|Javed Sheikh|Mohammad Ali and Zeba|Adnan Siddiqui|Faysal Quraishi|Bilal Abbas Khan|Danish Taimoor|Feroze Khan|Ahad Raza Mir|Ayeza Khan|Mehwish Hayat|Iqra Aziz|Sanam Saeed|Durefishan Saleem|Hasna Mana Hai|Mazaaq Raat|Sar-e-Aam|Ek Din Geo Ke Saath|Living on the Edge|Hum Sab Umeed Se Hain|4 Man Show|Tamasha|Pakistan Idol|Shark Tank Pakistan|Lux Style Awards|Yeh shaadi nahi ho sakti!|Reporter standing in the flood`],
+['music','Music',`Nusrat Fateh Ali Khan|Rahat Fateh Ali Khan|Abida Parveen|Sabri Brothers|Madam Noor Jehan|Mehdi Hassan|Ghulam Ali|Iqbal Bano|Farida Khanum|Reshma|Attaullah Khan Esakhelvi|Alam Lohar|Arif Lohar|Ahmed Rushdi|Alamgir|Nazia Hassan|Sajjad Ali|Vital Signs|Junoon|Ali Azmat|Strings|Abrar-ul-Haq|Jawad Ahmad|Hadiqa Kiani|Shehzad Roy|Noori|Entity Paradigm|Fuzon|Jal|Atif Aslam|Ali Zafar|Shafqat Amanat Ali|Zeb and Haniya|Meesha Shafi|Momina Mustehsan|Quratulain Balouch|Aima Baig|Asim Azhar|Young Stunners|Hasan Raheem|Abdul Hannan|Kaifi Khalil|Ali Sethi|Shae Gill|Faris Shafi|Naseebo Lal|Bohemia|Rohail Hyatt|Coke Studio|Nescafé Basement|Dil Dil Pakistan|Jazba Junoon|Sayonee|Disco Deewane|Hawa Hawa|Purani Jeans|Billo De Ghar|Duur|Sar Kiye Yeh Pahar|Aadat|Ko Ko Korina|Pasoori|Tu Jhoom|Kana Yaari|Kahani Suno|Afreen Afreen|Jugni|Chaap Tilak|Dama Dam Mast Qalandar|Laila O Laila|Larsha Pekhawar|Ho Jamalo|Blockbuster|Jhol|Eye to Eye|Sohni Dharti|Hum Dekhenge|Ranjish Hi Sahi|Aaj Jaane Ki Zid Na Karo|Groove Mera|Qawwali|Ghazal|Dhol|Tabla|Harmonium|Rubab|Bhangra|Attan|Luddi|Dhamaal|Aziz Mian|Amjad Sabri|Nayyara Noor|Runa Laila|Malika Pukhraj|Amanat Ali Khan|Allan Fakir|Pathanay Khan|Sanam Marvi|Zoheb Hassan|Hasan Jahangir|Ali Haider|Fakhir|Rahim Shah|Mahiya by Annie|Bayaan|Khumariyaan|Talha Anjum|Shamoon Ismail|Justin Bibis|Eva B|Samar Jafri|Murtaza Qizilbash|Farhan Saeed|Mere Rashke Qamar|Tumhein Dillagi Bhool Jani Paray Gi|Yeh Jo Halka Halka Suroor Hai|Mera Piya Ghar Aaya|Sanu Ik Pal Chain|Akhiyan Udeek Diyan|Woh Humsafar Tha|Doorie|Tera Woh Pyar|Main Ne Tumhari Gagar Se|Garaj Baras|Channo|Aitebar|Gorey Rang Ka Zamana|Sanwali Saloni|Na Jane Kyun|Suno Ke Main Hoon Jawan|Boohay Barian|Saali Tu Maani Nahi|Laga Reh|Babia|Chief Saab|Ravi|Albela Rahi|Dekha Na Tha|Aap Jaisa Koi|Ankhein Milanay Walay|Zaroori Tha|Jiya Dhadak Dhadak|Paar Chanaa De|Sammi Meri Waar|Dasht-e-Tanhai|Gulon Mein Rang Bharay|Mujh Se Pehli Si Mohabbat|Chupke Chupke Raat Din|Rafta Rafta|Insha Ji Utho|Abhi To Main Jawan Hoon|Jeeway Jeeway Pakistan|Hum Zinda Qaum Hain|Yeh Watan Tumhara Hai|Dil Se Main Ne Dekha Pakistan|Khasara|Iraaday|Wishes|Gumaan|Afsanay|Burger-e-Karachi|Jo Tu Na Mila|Pehle To Kabhi Kabhi Gham Tha|Shehnai|Bansuri|Sitar|Chimta|Khattak dance|Milli naghma|Pepsi Battle of the Bands`],
+['life','Everyday life',`Load shedding|UPS battery|Generator|Bijli aa gayi!|Gas load shedding|Rickshaw|Qingqi|Truck art|W-11 minibus|Metro Bus|Orange Line|Suzuki Mehran|Honda CD 70|Family of five on a motorbike|Charpai|Lota|Ammi's flying chappal|Peshawari chappal|Khussa|Shalwar kameez|Ajrak|Sindhi topi|Pakol|Lawn sale|Darzi|Dhobi|Mochi|Chowkidar|Doodh wala|Sabzi wala|Kabari wala|Madari|Dhaba|Paan|Niswar|Huqqa|Shanakhti card|NADRA office|Bijli ka bill|Water tanker|Kameti|Easyload|Missed call|PTA tax|Bhao taao|Itwar bazaar|Landa bazaar|Rishta aunty|Phuppo|Joint family|Drawing room|Sewing kit in a biscuit tin|Shopper full of shoppers|Razai|Geyser|Room cooler|Mosquito coil|Machhar|Chhipkali|Smog|Pakoray in the rain|Gully cricket|Kabaddi|Rang, the card game|VIP protocol|Dharna|Container|Police naka|Traffic challan|DHA plot|Overseas Pakistani|Green passport|Whole family at the airport|Overweight suitcase|Nazar lag gayi|Desi totka|Hakeem|Panadol|ORS|Churail|Jinn|Jugaar|Pressure horn|CNG queue|Petrol price|Dollar rate|Toll plaza|Edhi ambulance|Rescue 1122|Donkey cart|Camel ride at Sea View|Good morning WhatsApp message|Family WhatsApp group|Uncle with political opinions|WAPDA|K-Electric|Solar panels|Stabiliser|Haath wala pankha|Matka|Pressure cooker|Chakla belan|Muslim shower|Balti and dabba|Motor band karo!|Overflowing water tank|Plastic covers on the sofa|Remote wrapped in plastic|Crockery only for guests|Kababs in an ice cream tub|Pepsi bottles full of water|Unexpected guests|An hour of goodbyes at the gate|Fighting over the bill|Uncle ko poem sunao|Cousin who topped the board|Dubai wale chacha|Abbu asleep with the TV on|Aanay do tumhare abbu ko|Dupatta|Azarband|Waistcoat|Istri wala|Champi|Sarson ka tel|Surma|Thekedar|Property dealer|Society guard|Speed breaker|Khadda|Open manhole|U-turn|Traffic warden|Helmet on the arm|Bus conductor|Riding on the bus roof|Railway phatak|Green Line train|Tezgam|Coolie|Gajray wala at the signal|Windscreen cleaner at the signal|Balloon and air-gun stall|Tonga|Carry daba|Own money|Toffees instead of change|Udhaar band hai|Kiryana store|Taqat ki drip|Dengue spray|Polio drops|Smart lockdown|Thumb ink|Jalsa|Hartal|Internet shutdown|Holiday announced at midnight|Fog on the motorway|Goat on a motorbike|Buffalo in the road|Tent service|Borrowing cheeni|Parking wala baba|ATM out of service|Puncture wala|Dolphin Police|Aunty cutting the queue`],
+['brands','Brands and ads',`Tapal Danedar|Shan Masala|National Foods|Rooh Afza|Jam-e-Shirin|Pakola|Shezan|Mitchell's|MilkPak|Olper's|Tarang|Wall's ice cream|Cornetto|Sooper biscuit|Rio biscuit|Prince biscuit|Gala biscuit|Zeera Plus|Cocomo|Slanty|Super Crisp|Lay's Masala|Kurkure|Knorr noodles|Kolson|Dalda|Surf Excel|Lemon Max|Safeguard|Tibet Snow|Medora lipstick|Saeed Ghani|Johar Joshanda|Hamdard|Qarshi|Bata|Servis|Stylo|Khaadi|Gul Ahmed|Sana Safinaz|J dot|Sapphire|Outfitters|PIA|airblue|Daewoo Express|Careem|Bykea|Foodpanda|Daraz|OLX|PakWheels|Zameen.com|JazzCash|Easypaisa|Jazz|Ufone|Telenor|Djuice|Zong|PTCL|QMobile|HBL|Meezan Bank|Dawlance|PEL|Pak Fan|Sohrab cycle|Atlas Honda|MoltyFoam|Dollar pens|Fauji Cement|Student Biryani|Savour Foods|Butt Karahi|Bundu Khan|Cheezious|OPTP|Imtiaz Super Market|Al-Fatah|Utility Store|Tehzeeb Bakers|Gourmet Bakery|Nirala Sweets|Khalifa Bakers|Daagh to achay hotay hain|Jahan mamta, wahan Dalda|Geo News|ARY Digital|PTV|Dawn newspaper|Jang newspaper|Rafhan custard|Laziza kheer mix|Blue Band margarine|Nurpur butter|Nido|Milo|Nestlé Pure Life|Gourmet Cola|Cola Next|Sting|Pepsi|Supreme tea|Peek Freans|Candi biscuit|TUC|Jubilee chocolate|Cheetos|Omoré|Hico ice cream|Shangrila ketchup|Dettol|Capri soap|Bio Amla|Medicam toothpaste|Brite|Gai Soap|Rose Petal tissues|Faiza Beauty Cream|Golden Pearl|Fair & Lovely|Kala Kola|Hashmi Surma|Carmina|Safi|Hajmola|Disprin|Vicks|Iodex|Limelight|Nishat Linen|Alkaram|ChenOne|Borjan|Generation|Haier|Waves|Super Asia|AGS battery|Infinix|G'Five|Yamaha YBR|KIA Sportage|Daihatsu Cuore|Santro|SadaPay|NayaPay|TCS|Pakistan Post|Fly Jinnah|Faisal Movers|InDrive|Hum TV|Samaa TV|Bol News|Radio Pakistan|FM 100|Akhbar-e-Jehan|Kababjees|Howdy|Johnny & Jugnu|Broadway Pizza|Javed Nihari|Phajja Siri Paye|Salt'n Pepper|Quetta Cafe|Chaaye Khana|Layers|Jalal Sons|Naheed|Carrefour|CSD|Liberty Books|Piano pens|Dux|Goldfish pencils|Ae Khuda mere abbu salamat rahein|Chai chahiye? Kaun si janab?|Naz Pan Masala|Naurus|Dentonic|Talkshawk|Kiwi shoe polish|Meri nanhi pari naye ghar ko chali`],
+['sayings','Sayings and memes',`Ghar ki murghi daal barabar|Naach na jaane aangan terha|Bandar kya jaane adrak ka swaad|Dhobi ka kutta|Oont ke munh mein zeera|Billi ke khwab mein chhichhray|Chor ki daarhi mein tinka|Aasman se gira, khajoor mein atka|Jis ki laathi us ki bhains|Bhains ke aage been bajana|Nau do gyarah|Aik teer se do shikaar|Khoda pahaar, nikla chooha|Chaar chaand lagana|Baal ki khaal nikalna|Lohay ke chanay chabana|Eid ka chaand|Ulta chor kotwal ko daantay|Neki kar, darya mein daal|Qatra qatra darya banta hai|Jaldi ka kaam shaitan ka|Sau sunar ki, aik lohar ki|Chiragh talay andhera|Aam ke aam, guthliyon ke daam|Do kashtiyon mein sawar|Oonchi dukaan, pheeka pakwaan|Kabab mein haddi|Khayali pulao|Topi pehnana|Haath peelay karna|Naak katna|Bheegi billi|Angoor khattay hain|Aankhon ka taara|Do number maal|Apne munh mian mithu|Doodh ka doodh, pani ka pani|Munh mein pani aana|Daal mein kuch kala hai|Ghoray bech kar sona|Makhan lagana|Ullu banana|Kaan bharna|Log kya kahenge?|Shaadi kab kar rahe ho?|Doctor ya engineer?|Scene on hai|Bas 5 minute mein pohncha|Jaante ho mera baap kaun hai?|Chai piyo ge?|Load na lo|Dafa ho jao|Mitti pao|Pawri ho rahi hai|Yeh bik gayi hai gormint|Aap ne ghabrana nahi hai|Absolutely not|Tabdeeli aa gayi hai|Mujhe kyun nikala?|Vote ko izzat do|Zinda hai Bhutto|Barish aata hai to pani aata hai|Kaanpein taang rahi hain|Maaro mujhe maaro|Friendship ended with Mudasir|The tea is fantastic|Peechay to dekho|Lahore da pawa|PTA approved iPhone|At the request of Pakistan|Eww, no|Day 1 as a spy in Pakistan|Okara vs Sahiwal|Bado Badi|Mera Dil Ye Pukare dance|Aa bail mujhe maar|Andhon mein kaana raja|Ab pachtaye kya hot|Jaisi karni waisi bharni|Jaisa des waisa bhes|Ghar ka bhedi Lanka dhaye|Thotha chana baaje ghana|Door ke dhol suhane|Chadar dekh kar paon phailao|Khisyani billi khamba nochay|Magarmach ke aansoo|Girgit ki tarah rang badalna|Rai ka pahaar banana|Zakhmon par namak chhirakna|Andheray mein teer chalana|Ungliyon par nachana|Unnees bees ka farq|Teen mein na terah mein|Ghaas na daalna|Dum daba kar bhagna|Gadhay ko baap banana|Baal baal bachna|Hathi ke daant|Naak mein dum karna|Aankhein dikhana|Pait mein choohay daurna|Haathon ke totay urna|Daant khattay karna|Aag bagula hona|Dil bagh bagh hona|Jaan hai to jahan hai|Dair aaye durust aaye|Nau sau chuhe kha kar billi hajj ko chali|Muflisi mein aata gila|Kal se diet|Aur sunao?|Takalluf na karein|Apna hi ghar samjho|Khana kha kar jana|Beta, motay ho gaye ho|Khushkhabri kab suna rahe ho?|Humare zamane mein|Yeh sab phone ki wajah se hai|Tension na lo|Lag pata jaye ga|Apna banda hai|Chand Nawab|Kal raat burger kha rahe thay|Jazbaat badal diye|Hum koi ghulam hain?|NRO nahi doonga|Rok sako to rok lo|Sher aaya, sher aaya|Dila Teer Bija|Go Nawaz Go|Gali gali mein shor hai|Murghi, anday aur kattay|55 rupay per km helicopter|PM House ki bhainsein|Paintees puncture|DJ Butt|Purana Pakistan|Papa ki pari|Pindi Boys|Fraandship karogi?|I am fine|Abhinandan's moustache`],
+['school','Childhood and school',`Pitthu gol garam|Gulli danda|Baraf pani|Oonch neech|Chupan chupai|Kanchay|Stapoo|Kho kho|Kokla chhupaki|Chor sipahi|Name, place, animal, thing|Dark room|Ludo|Carrom board|Snakes and ladders|Lattu|Patang|Tazos|Cricket cards|Coca-Cola yo-yo|Mustafa, the arcade game|Token video games|Tekken 3|GTA Vice City|EA Cricket 07|Road Rash|Snake on a Nokia 3310|Cable wala|Fixing the TV antenna|Cassette and a pencil|Dial-up internet card|MSN Messenger|Orkut|Night call package|PCO|Eid card|Sweet cigarettes|Chilli Milli|Ding Dong bubble gum|Churan|Imli|Burhiya ke baal|Nani ka ghar|Sleeping on the roof|School assembly|Lab Pe Aati Hai Dua|Class monitor|Murgha banna|School van|Geometry box|Deer pencils|Fountain pen|Brown paper covers|Chart paper|Tuition|Ratta|Past papers|O Levels|Matric result|Position holder|Roll number slip|Supply|Sick leave application|My Best Friend essay|The Thirsty Crow|Nigel Kelly|Pak Studies|Islamiat|Urdu imla|Annual day|Sports day|Farewell party|Canteen samosa|PT teacher|MDCAT|CSS exam|LUMS|NUST|IBA Karachi|GIKI|NCA|Aitchison College|Karachi Grammar School|Beaconhouse|Lahore Grammar School|Kinnaird College|King Edward Medical University|Cadet college|Naunehal magazine|Taleem o Tarbiat|Umro Ayyar|Inspector Jamshed|Imran Series|Mulla Nasruddin|Sheikh Chilli|Khawateen Digest|Holiday homework on the last day|Takhti|Qalam dawaat|Flying duster|Danda|Standing outside the class|Back bencher|Prefect|Head girl|Parent-teacher meeting|Forging abbu's signature|Half day on Friday|Bunk maarna|Surprise test|Guess paper|Viva|Frog dissection|Grace marks|Merit list|Entry test|KIPS Academy|Punjab College|FSc Pre-Medical|HEC attestation|Laptop scheme|COMSATS|FAST|UET Lahore|Punjab University|Quaid-i-Azam University|Karachi University|NED|Aga Khan University|Government College Lahore|FC College|Lawrence College|The City School|Convent of Jesus and Mary|Tableau|Bait baazi|Thermopole model|Scented eraser|Ink on the shirt|Slam book|FLAMES|Raja mantri chor sipahi|Pen fight|Book cricket|Paper boat in the rain|Chiriya urri|Akkar bakkar bambay bo|Posham pa|Aankh macholi|Pakran pakrai|Gudda guddi ki shaadi|Ghulail|Phuljhari|Shurli|Pokémon|Beyblade|Dragon Ball Z|Cartoon Network|Tom and Jerry|The Undertaker|Blowing into the game cartridge|Net café|Counter-Strike|PUBG ban|SMS package|Bluetooth song transfer|VCR|Dish antenna|Sindbad|Aladin Park|Chiriya ghar|Dadi ki kahani|Chalak lomri|Kachhwa aur khargosh|Alif Laila|Tilism-e-Hoshruba|Ishtiaq Ahmed|Bulbul ka bacha|Tot Batot|Chanda mama door ke|Lori`],
+['shaadi','Shaadi and festivals',`Dholki|Mayun|Mehndi|Baraat|Nikah|Walima|Rukhsati|Joota chupai|Doodh pilai|Salami envelope|Sehra|Sherwani|Lehnga|Chooriyan|Gajray|Ubtan|Bridal salon|Dulha on a horse|Band baja|Dhol wala|Shaadi hall|Shaadi card|Khana khul gaya!|One-dish rule|Naraaz phuppo|Baat pakki|Mangni|Haq mehr|Qawwali night|Dance practice|Drone cameraman|Queue for stage photos|Showering the dulha with notes|Decemberistan|Marquee|Chand raat|Eidi|Sewaiyan|Sheer khurma|Mehndi on chand raat|Hugging three times|New Eid clothes|Ruet-e-Hilal Committee|Two Eids in one country|Sehri|Iftar|Sehri drummer|Iftar party|Ramzan transmission|Khajoor|Bakra mandi|Bakra Eid|Qasai|Cow lowered by a crane|Runaway cow|Naming the bakra|Kaleji|Freezer full of meat|Gosht baantna|Eid barbecue|14 August|Jhandiyan|Baja on 14 August|23 March parade|Basant|Bo kata!|Mela|Maut ka kuan|Lucky Irani Circus|Qubool hai|Chuaray|Larki with the chai trolley|Rishta bio-data|Marriage bureau|Jahez|Mehndi ki thaali|Gainday ke phool|Sehra bandi|Noton ka haar|Rasta rokna|Ghutna pakrai|Aarsi mushaf|Maang tikka|Nath|Payal|Sajji hui gaari|Baraat stuck in traffic|Card says 7, guests at 10|Lights off at 10 pm|Boti hunting in the korma|Aunty filling a shopper with food|Kids sliding on the hall floor|Stage sofa|Couple shoot|Matching family outfits|Chauthi|Makalawa|Honeymoon up north|Saali|Saala|Devar|Nand|Jethani|Susral|Damaad|Samdhi|Shehbala|Uncle writing down the salami|Mithai ka dabba|Ijtimai shaadi|Luddi Hai Jamalo|Mehndi Ki Yeh Raat|Latthay Di Chadar|Mathe Te Chamkan Waal|Sadda Chirian Da Chamba|Chaand nazar aa gaya!|Mufti Popalzai|Mufti Muneeb|Fresh notes from the bank|Choori stall|Sehri deals|Night cricket in Ramzan|Roza lag raha hai|Roza kushai|Phainiyan|Khajla|Iftari plate for the neighbours|Fruit prices in Ramzan|Qurbani ki khaal|Chhuri taiz karwana|Bakra tied outside the gate|Going to the gaon for Eid|Eid film release|Flag on the motorbike|Kite-flying ban|Dor|Dil Hua Bo Kata|Yellow clothes for Basant|Horse and Cattle Show|Neza baazi|Sibi Mela|Mela Chiraghan|Urs|Sindhi Topi Day|Mango party`],
+['stage','Naseebo Lal and the stage',`Naseebo Lal|Nooran Lal|Kundi Na Kharka|Paiyan Choorian|Jinne Tukre Hone Dil De|Gal Sun Dildara|Budhey Warey Vi Ishq|Munda Patwari Da|Nasheele Mere Nain|Dil Ka Kya Karen|Sasu Mangay|Mujra Hi Mujra CD|Sanu Nehar Wale Pul|Jhanjar Di Pawan Chankar|Zaalima Coca-Cola|Aa Seene Naal Lag Ja|Mundeya Dupatta Chhad Mera|Main Te Mera Dilbar Jani|Akram Rahi|Malkoo|Nak Da Koka|Shazia Manzoor|Batiyan Bujhai Rakhdi|Mansoor Malangi|Ik Phul Motiye Da|Shafaullah Rokhri|Bismillah Karan|Musarrat Nazir|Mera Laung Gawacha|Chitta Kukkar|Aj Kala Jora Pa|Achha Sila Diya|Shazia Khushk|Gul Panra|Mehak Malik|Stage drama|Jugat baazi|Bhand|Shartiya Mithay|Janam Janam Ki Maili Chadar|Bakra Qiston Pe|Buddha Ghar Pe Hai|Amanullah|Babbu Baral|Mastana|Iftikhar Thakur|Nasir Chinyoti|Zafri Khan|Tariq Teddy|Sakhawat Naz|Naseem Vicky|Amanat Chan|Nargis|Deedar|Khushboo|Mujra|Ghungroo|Front row at the stage drama|Stage drama getting banned|Late-night cable channel|Haseena Atom Bomb|Musarrat Shaheen|Badar Munir|Dulhan Ek Raat Ki|Pashto film poster|Hand-painted cinema hoarding|Wehshi Jatt|Sher Khan|Zinda Laash|Aurat Raj|Anjuman|Nawan aya ain sohneya?|Dancing in the fields|The rain song|The villain's den|Moustache twirl|Variety show at the mela|Truck driver's cassette|Punjabi film on the bus|Bukkal De Vich Chor|Sun Ve Balori Akh Waliya|Mahi Aavega|Sayyo Ni Mera Mahi|Sun Wanjhli Di Mithri Taan|Ve Ik Tera Pyar|Lambi Judai|Hai O Rabba Nahion Lagda Dil Mera|Qameez Teri Kaali|Idhar Zindagi Ka Janaza Uthega|Chan Kithan Guzari|Chhalla|Nach Punjaban|Preeto|Assan Jana Malo Maal|Uchiyan Majajan Wali|Nadeem Abbas Lunay Wala|Jalal Chandio|Shaman Ali Mirali|Zeeshan Rokhri|Megha|Saima Khan|Nida Chaudhry|Afreen Khan|Agha Majid|Goga Pasroori|Akram Udas|Qaiser Piya|Saleem Albela|Honey Albela|Rashid Kamal|Lal Qile Ki Rani, Lalu Khet Ka Raja|Yes Sir Eid, No Sir Eid|Behrupia|Baby Samjha Karo|Bakra Munna Bhai|Loot Sale|Tamaseel Theatre|Alhamra Arts Council|Mustafa Qureshi|Munawar Zarif|Nanha and Ali Ejaz|Aasia|Ilyas Kashmiri|Chan Varyam|Basheera|Majajan|Zill-e-Shah|Maula Jatt in London|Barhak|Tickets in black|House full|Interval|Singing with a bullet wound|Judge sahab!|Notes thrown at the stage|Hero arrives on a horse|Sultan Rahi painted on a rickshaw`],
+['andar','Andar ki baat',`Pappu yaar tang na kar|Dekh magar pyar se|Maa ki dua, jannat ki hawa|Horn do, raasta lo|Jalne wale ka munh kala|Wall chalking|Hakeem sahab's wall ad|Mardana kamzori ad|Saanday ka tel|Salajeet|Aamil baba|Mehboob aap ke qadmon mein|Kala jadoo|Taweez|Jaali pir|Chai pani|Sifarish|Parchi|Kunda connection|Qabza group|Tanker mafia|Booti mafia|Ghost school|Fake degree|Proxy attendance|Lifafa|Thana kachehri|Patwari|Khamba voter|Jiyala|Burger bacha|Vigo dala|Software update|Khalai makhlooq|Mehkma-e-zaraat|Umpire ki ungli|Namaloom afraad|Establishment|Darra ka pistol|Bara market|Irani petrol|Non-custom paid car|Chor bazaar|Hall Road|Rainbow Centre|Pirated DVD|Camera print|VPN|Murree Brewery|Liquor permit|Bottle in a shopper|Bhang|Suttah|Gutka|Paan stains on the wall|Sheesha café raid|Farmhouse party|New Year's Eve at Sea View|Bike without a silencer|One-wheeling|Snooker club|Kabootar baazi|Murghon ki larai|Prize bond|Cricket satta|Heera Mandi|Family cabin with a curtain|Police asking for the nikahnama|Girlfriend saved as Ahmed Plumber|Whispering on the phone at 2 am|Court marriage|Secret nikah|Doosri shaadi|Bhaag ke shaadi|Haya Day|Dil Ka Rishta app|Rishta toot gaya|Tharki uncle|Ghar damaad|Jaidad ka jhagra|Ammi's secret gold|Cash under the mattress|Whitening injections|Secret hair transplant|Aunty watching from the window|Upar ki kamai|Mithai ke paise|File ko pahiye lagana|Sahab meeting mein hain|Kal aana|Stamp paper|Fake medical certificate|Paper out ho gaya|Benami account|Falooda wala's secret billions|Hundi|Double Shah|Aap ka inaam nikla hai!|JazzCash scam call|Gadhay ka gosht|Doodh mein pani|First copy handbag|Slow meter|Gas compressor|Applied For number plate|Press sticker on the car|Advocate sticker on the car|Tinted windows|Hawai firing|Guard with a repeater|Punjabi totay|Cinema corner seats|Couples in the park|Elaichi after a cigarette|Smoking on the roof|Jumping the hostel wall|Status hidden from family|Second SIM|Deleting the call log|Phone number on a ten-rupee note|Cousin crush|Academy wala pyar|Flower as a display picture|TikTok ban|YouTube ban|The firewall|Form 45|Form 47|RTS baith gaya|Dhandli|Horse trading|Cipher|Toshakhana|Iqama|Panama Papers|Qatari letter|Same page|Neutrals|Extension|Gate number 4|Boot on the talk show table|PIA's kala bakra|PIA crew vanishing in Canada|Fake pilot licence|Dam wala pani|Malang|Sanyasi Baba|Watta satta|Cousin marriage|Passport wala rishta|Khandani dushmani|Jirga|Pads in a khaki lifafa|Sugar mafia|Beggar mafia|Dhaba behind a curtain in Ramzan|7Up bottle that isn't 7Up|Match-fixing`]
+].map(([id,name,c])=>({id,name,cards:c.split('|')}));
+const mix={id:'mix',name:'Everything',cards:[...new Set(decks.flatMap(d=>d.cards))]};
+const icons={
+stage:'<path d="M3 5h42v7H3z" fill="#2b0a1c"/><path d="M5 12h16c0 15-5 23-16 29zM43 12H27c0 15 5 23 16 29z" fill="#d4213a"/><path d="M10 12c0 10-2 18-5 23M38 12c0 10 2 18 5 23" stroke="#8a0a2a" stroke-width="2" fill="none"/><circle cx="24" cy="24" r="6" fill="#ffb61a"/><path d="M24 30v14M17 44h14" stroke="#2b0a1c" stroke-width="3" stroke-linecap="round"/>',
+andar:'<rect x="9" y="3" width="30" height="42" rx="9" fill="#00717a"/><circle cx="24" cy="19" r="7" fill="#2b0a1c"/><path d="M21 22h6l4 15H17z" fill="#2b0a1c"/><circle cx="22" cy="17" r="2" fill="#ffb61a"/><circle cx="27" cy="17" r="2" fill="#ffb61a"/>',
+cricket:'<circle cx="24" cy="24" r="18" fill="#d4213a"/><path d="M16 8c7 9 7 23 0 32M32 8c-7 9-7 23 0 32" fill="none" stroke="#fff4dc" stroke-width="3" stroke-dasharray="3 2.500"/>',
+history:'<path d="M8 45h32l-4-7H12zM18 38l3-20h6l3 20zM16 18h16l-3-5H19zM20 13c0-5 8-5 8 0zM23 9l1-7 1 7z" fill="#00717a"/>',
+food:'<path d="M7 20h27v9c0 8-5 13-12 13h-3C12 42 7 37 7 29z" fill="#d4213a"/><path d="M34 23h3c7 0 7 11 0 11h-4" fill="none" stroke="#d4213a" stroke-width="4"/><path d="M15 15c-4-5 4-6 0-11M25 15c-4-5 4-6 0-11" fill="none" stroke="#2b0a1c" stroke-width="3" stroke-linecap="round"/>',
+places:'<circle cx="37" cy="13" r="7" fill="#ffb61a"/><path d="M1 42 18 11l9 16 5-8 15 23z" fill="#00717a"/><path d="m18 11-6 11 4 3 3-3 5 3 1-2z" fill="#fff"/>',
+people:'<path d="m24 3 6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="#d4213a"/><circle cx="24" cy="25" r="5" fill="#ffb61a"/>',
+screen:'<path d="m15 4 9 12 9-12" fill="none" stroke="#2b0a1c" stroke-width="3" stroke-linecap="round"/><rect x="5" y="15" width="38" height="28" rx="5" fill="#2b0a1c"/><rect x="9" y="19" width="23" height="20" rx="4" fill="#00a3a8"/><circle cx="37.500" cy="24" r="2.500" fill="#ffb61a"/><circle cx="37.500" cy="33" r="2.500" fill="#ffb61a"/>',
+music:'<rect x="3" y="10" width="42" height="29" rx="4" fill="#d4213a"/><rect x="8" y="14" width="32" height="9" rx="2" fill="#fff4dc"/><circle cx="16" cy="30" r="5" fill="#fff4dc"/><circle cx="32" cy="30" r="5" fill="#fff4dc"/><path d="M16 30h16" stroke="#2b0a1c" stroke-width="2"/>',
+life:'<path d="M4 35V20c0-7 4-10 11-10h15c6 0 8 4 10 11l4 7v7z" fill="#00717a"/><path d="M10 23c0-6 2-8 6-8h5v9H10zM25 15h5c4 0 5 3 6 9H25z" fill="#fff4dc"/><path d="M4 30h40" stroke="#ffb61a" stroke-width="3"/><circle cx="13" cy="38" r="6" fill="#2b0a1c"/><circle cx="36" cy="38" r="6" fill="#2b0a1c"/>',
+brands:'<path d="M17 19v-6c0-9 14-9 14 0v6" fill="none" stroke="#2b0a1c" stroke-width="3"/><path d="M9 16h30l3 28H6z" fill="#d4213a"/><circle cx="24" cy="30" r="7" fill="#ffb61a"/>',
+sayings:'<path d="M9 6h30c3 0 5 2 5 5v18c0 3-2 5-5 5H24L13 44V34H9c-3 0-5-2-5-5V11c0-3 2-5 5-5z" fill="#00717a"/><path d="M13 16h22M13 24h14" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/>',
+school:'<path d="M24 3v8" stroke="#2b0a1c" stroke-width="4" stroke-linecap="round"/><path d="M8 17c0-9 32-9 32 0 0 10-11 15-16 28C19 32 8 27 8 17z" fill="#d4213a"/><path d="M9 21c8 4 22 4 30 0M14 29c6 2 14 2 20 0" fill="none" stroke="#ffb61a" stroke-width="3"/>',
+shaadi:'<path d="M29 5a20 20 0 1 0 14 28A17 17 0 0 1 29 5z" fill="#00717a"/><path d="m37 9 2 5 6 .5-4.500 4 1.500 5.500-5-3-5 3 1.500-5.500-4.500-4 6-.5z" fill="#d4213a"/>'};
+
+const $=i=>document.getElementById(i),RAD=Math.PI/180,now=()=>performance.now();
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('boojho.'+k));localStorage.setItem('boojho.'+k,JSON.stringify(v))}catch{return null}};
+const find=id=>decks.find(d=>d.id===id)||mix;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const touch=matchMedia('(any-pointer:coarse)').matches;
+const stage=$('stage'),box=$('box'),sheet=$('sheet');
+let deck=mix,mode='tilt',secs=[60,90,120].includes(store('secs'))?store('secs'):60,sound=store('sound')!==false;
+let tilt='try';                       // try | none
+let phase='',pool=[],word='',log=[],left=0,shown=0,ends=0,flashAt=0,timer=0,last=0,manual=false;
+let up=null,pitch=0,base=0,since=0,sum=0,count=0,heard=0,turned=-1e4,side=90;
+
+$('decks').innerHTML=decks.map(d=>`<button class="deck" data-d="${d.id}"><svg viewBox="0 0 48 48" aria-hidden="true">${icons[d.id]}</svg><b>${d.name}</b><small></small></button>`).join('');
+for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>openSheet(b.dataset.d);
+
+/* No repeats: a card that has come up stays out of every deck for 24 hours, or until someone taps Reset.
+   played holds card -> time shown. It lives on this phone, and in memory if the browser won't store it. */
+const DAY=864e5,num=n=>n.toLocaleString('en-GB'),save=()=>store('played',played);
+let played=store('played')||{},undo=null;
+for(const c of store('seen')||[])played[c]=Date.now();      // cards already seen in the first version
+try{localStorage.removeItem('boojho.seen')}catch{}
+save();
+function fresh(d){
+  const t=Date.now();for(const c in played)if(!(Math.abs(t-played[c])<DAY))delete played[c];
+  return d.cards.filter(c=>!(c in played));
+}
+function counts(){
+  for(const b of document.querySelectorAll('[data-d]')){
+    const d=find(b.dataset.d),n=d.cards.length,f=fresh(d).length;
+    b.querySelector('small').textContent=f===n?num(n)+' cards'+(d===mix?' from all '+decks.length+' decks':''):f?`${num(f)} of ${num(n)} left`:'All played';
+  }
+  const gone=mix.cards.length-fresh(mix).length,allBack=undo?.id==='mix';
+  $('played').hidden=!gone&&!allBack;
+  $('played').firstElementChild.textContent=allBack?'All the cards are back.':gone===1?'1 card played. It stays hidden for 24 hours.':num(gone)+' cards played. They stay hidden for 24 hours.';
+  $('wipe').textContent=allBack?'Undo':'Reset all';
+  const n=deck.cards.length,f=fresh(deck).length,back=undo?.id===deck.id;
+  $('dleft').firstElementChild.textContent=back?`All ${num(n)} cards are back`:f===n?num(n)+' cards':!f?`You've played all ${num(n)} cards`:f<15?`Only ${f} card${f===1?'':'s'} left`:`${num(f)} of ${num(n)} cards left`;
+  $('dwipe').hidden=!back&&(f===n||!f);$('dwipe').textContent=back?'Undo':deck===mix?'Reset all':'Reset deck';
+  $('start').textContent=f?'Start':'Reset and start';
+}
+function wipe(d){
+  if(undo?.id===d.id){played=undo.was;undo=null}
+  else{undo={id:d.id,was:{...played}};for(const c of d.cards)delete played[c]}
+  save();counts();
+}
+$('wipe').onclick=()=>wipe(mix);$('dwipe').onclick=()=>wipe(deck);
+const lookAgain=()=>{if(document.hidden)return;played=store('played')||played;counts()};      // back after a break, or from another tab
+document.addEventListener('visibilitychange',lookAgain);addEventListener('pageshow',lookAgain);counts();
+
+/* Deck sheet */
+function openSheet(id,msg){
+  deck=find(id);$('dname').textContent=deck.name;
+  $('s-'+secs).checked=true;$(sound?'n-on':'n-off').checked=true;
+  counts();setMode(mode,msg);if(!sheet.open)sheet.showModal();
+}
+function setMode(m,msg){
+  mode=m;$('m-'+m).checked=true;$('howtilt').hidden=m!=='tilt';$('howtap').hidden=m!=='tap';
+  const br=ios?'Safari':'your phone\'s browser';let t=msg||'';
+  if(!t&&m==='tilt'&&ios&&tilt==='try')t='If Safari asks to use motion, choose Allow.';
+  if(!t&&tilt==='none')t=touch?`Tilt doesn\'t work here. Copy the link and open it in ${br}, or play by tapping.`:'This device has no tilt. Tap the buttons, or press the down arrow for correct and the up arrow for pass.';
+  $('note').textContent=t;$('note').hidden=!t;
+  $('copy').hidden=!(LINK&&touch&&tilt==='none');$('copy').textContent='Copy link for '+(ios?'Safari':'your browser');$('link').hidden=true;
+}
+for(const r of document.querySelectorAll('#sheet input[type=radio]'))r.onchange=()=>{
+  if(r.name==='mode')setMode(r.value);
+  if(r.name==='secs')store('secs',secs=+r.value);
+  if(r.name==='snd')store('sound',sound=!!r.value);
+};
+$('copy').onclick=()=>{
+  const show=()=>{const l=$('link');l.hidden=false;l.value=LINK;l.focus();l.select()};
+  try{navigator.clipboard.writeText(LINK).then(()=>$('copy').textContent='Copied. Paste it into '+(ios?'Safari':'your browser')).catch(show)}catch{show()}
+};
+sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+
+/* Sound, and keeping the screen awake while nobody touches it */
+let ac,vid,lock;
+function audio(){
+  if(!sound)return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+}
+function tone(f,t,d,type='triangle',v=.3){
+  if(!sound||!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02);
+}
+const horn=()=>[392,494,587,494,587,784].forEach((f,i)=>tone(f,i*.13,i===5?.6:.14,'sawtooth',.16));
+function wake(){
+  if(!vid){
+    vid=document.createElement('video');vid.setAttribute('playsinline','');vid.title='Boojho to Jaanein';
+    vid.src='data:video/mp4;base64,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c3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PTAgdGhyZWFkcz0yIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBzdGl0Y2hhYmxlPTEgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yMCBrZXlpbnRfbWluPTIgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD0xMCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAaZYiEBj///w9FAAFC3ycnJ1111111111114ABGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmiAY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmkAY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmmAY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmoAY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmqAY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGawBjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGa4BjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGbABjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGbIBjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGbQBjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZtgGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZuAGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZugGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZvAGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZvgGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmgAX8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmiAX8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmkAX8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmmAV8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBw==';
+    vid.ontimeupdate=()=>{if(vid.currentTime>8)vid.currentTime=.1};
+  }
+  try{navigator.wakeLock?.request('screen').then(l=>{lock=l;vid.pause()}).catch(()=>{})}catch{}
+  vid.play().catch(()=>{});
+}
+function sleep(){try{lock?.release()}catch{}lock=null;vid?.pause()}
+
+/* Tilt: work out which way is up, as seen by the phone. z is +1 with the screen to the ceiling, -1 to the floor. */
+function feed(x,y,z){
+  heard=now();
+  up=up?{x:up.x+(x-up.x)*.5,y:up.y+(y-up.y)*.5,z:up.z+(z-up.z)*.5}:{x,y,z};
+  pitch=Math.asin(Math.max(-1,Math.min(1,up.z)))/RAD;sense(heard);
+}
+function onTurn(e){
+  if(e.beta==null||e.gamma==null)return;turned=now();
+  const b=e.beta*RAD,g=e.gamma*RAD;feed(-Math.cos(b)*Math.sin(g),Math.sin(b),Math.cos(b)*Math.cos(g));
+}
+function onMove(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null||now()-turned<400)return;
+  const s=(ios?-1:1)/(Math.hypot(a.x,a.y,a.z)||1);feed(a.x*s,a.y*s,a.z*s);
+}
+function sense(t){
+  if(mode!=='tilt'||!up)return;
+  const flat=Math.abs(up.x)>.6,good=flat&&Math.abs(pitch)<40;
+  if(phase==='wait'){
+    if(flat&&(up.x>0?90:-90)!==side){side=-side;place()}
+    $('hint').textContent=flat?'Screen facing your friends':'Turn it sideways, screen facing your friends';
+    if(good){since=since||t;if(t-since>600)setPhase('count')}else since=0;
+  }else if(phase==='count'){
+    if(!good&&!manual)return setPhase('wait');
+    if(ends-t<900){sum+=pitch;count++}
+  }else if(phase==='word'){
+    if(pitch-base<-35)answer(true);else if(pitch-base>35)answer(false);
+  }else if(phase==='flash'&&t-flashAt>450){
+    if(Math.abs(pitch-base)<20)next();
+    else if(t-flashAt>1600&&good){base=pitch;next()}
+  }
+}
+
+/* Start: everything here must run straight from the tap */
+function start(){
+  audio();wake();
+  if(mode==='tap')return begin();
+  const asks=[window.DeviceMotionEvent,window.DeviceOrientationEvent].filter(E=>E&&E.requestPermission).map(E=>E.requestPermission());
+  Promise.all(asks).then(r=>r.every(x=>x==='granted')?listen():noTilt('Your phone said no to motion. Close this tab, open the link again and choose Allow, or play by tapping.')).catch(giveUp);
+}
+function giveUp(){noTilt()}
+function listen(){
+  heard=0;up=null;
+  addEventListener('deviceorientation',onTurn);addEventListener('devicemotion',onMove);
+  begin();setTimeout(()=>{if(!heard&&phase==='wait')giveUp()},1800);
+}
+function noTilt(msg){
+  stop();stage.hidden=true;$('results').hidden=true;mode='tap';
+  openSheet(deck.id,msg||'No tilt signal here. If you opened this inside another app, copy the link and open it in '+(ios?'Safari':'your browser')+'. You can also play by tapping.');
+  if(!msg&&LINK&&touch)$('copy').hidden=false;
+}
+$('start').onclick=()=>{if(!fresh(deck).length)wipe(deck);start()};
+$('again').onclick=()=>fresh(deck).length<15?openSheet(deck.id):start();      // nearly out: show the deck, where Reset is
+$('home').onclick=()=>{$('results').hidden=true};
+
+/* The round */
+const mixUp=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function begin(){
+  pool=mixUp(fresh(deck));undo=null;log=[];left=secs;shown=secs;word='';base=0;
+  sheet.close();$('results').hidden=true;stage.hidden=false;document.body.classList.add('playing');
+  $('taps').hidden=mode!=='tap';$('clock').textContent=secs;$('tally').textContent='';stage.classList.remove('late');stage.focus();
+  setPhase(mode==='tilt'?'wait':'count');
+  clearInterval(timer);last=now();timer=setInterval(loop,50);
+}
+function setPhase(p){
+  phase=p;stage.dataset.p=p;since=0;
+  if(p==='wait'){manual=false;say('Phone on your forehead','Sideways, screen facing your friends')}
+  if(p==='count'){ends=now()+3000;shown=0;sum=count=0;$('hint').textContent=mode==='tilt'?'Hold it still':'Guesser, no peeking'}
+}
+function loop(){
+  const t=now(),dt=Math.min(t-last,250);last=t;
+  if(document.hidden)return;
+  if(phase==='count'){
+    const c=Math.ceil((ends-t)/1000);
+    if(c<=0){base=count?Math.max(-30,Math.min(45,sum/count)):0;shown=Math.ceil(left);$('hint').textContent='';next()}
+    else if(c!==shown){shown=c;say(String(c));tone(520,0,.1)}
+  }else if(phase==='word'||phase==='flash'){
+    left-=dt/1000;const s=Math.max(0,Math.ceil(left));
+    if(s!==shown){shown=s;$('clock').textContent=s;stage.classList.toggle('late',s<=10);if(s&&s<=10)tone(1200,0,.04,'square',.08)}
+    if(left<=0)return finish();
+    if(phase==='flash'&&mode==='tap'&&t-flashAt>450)next();
+  }
+  sense(t);
+}
+function next(){
+  if(!pool.length)return finish(true);
+  word=pool.pop();played[word]=Date.now();save();
+  phase='word';stage.dataset.p='word';say(word);
+}
+function answer(ok){
+  if(phase!=='word')return;
+  log.push({w:word,ok});phase='flash';flashAt=now();stage.dataset.p=ok?'yes':'no';
+  say(ok?'Sahi jawab!':'Pass');$('tally').textContent=log.filter(l=>l.ok).length||'';
+  if(ok){tone(880,0,.1);tone(1320,.1,.22)}else{tone(300,0,.13,'sawtooth',.14);tone(210,.12,.22,'sawtooth',.14)}
+}
+function finish(out){
+  if(phase==='word')log.push({w:word,ok:null});
+  clearInterval(timer);phase='over';stage.dataset.p='over';horn();
+  say(out?'Cards khatam!':'Time!',log.filter(l=>l.ok).length+' correct');setTimeout(()=>phase==='over'&&results(),1900);
+}
+function stop(){clearInterval(timer);phase='';sleep();document.body.classList.remove('playing');counts()}
+function results(){
+  stop();stage.hidden=true;const n=log.filter(l=>l.ok).length,f=fresh(deck).length;
+  $('rname').textContent=`${deck.name}, ${secs} seconds. ${f?num(f)+' card'+(f===1?'':'s'):'No cards'} left.`;$('score').textContent=n+' correct';
+  $('list').replaceChildren(...log.map(l=>{
+    const li=document.createElement('li'),tx=document.createElement('span');
+    li.innerHTML=`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="${l.ok?'M4 14l6 7L22 5':'M7 13h12'}"/></svg>`;
+    tx.textContent=l.w;const sm=document.createElement('small');sm.textContent=l.ok?'':l.ok===null?' (time ran out)':' (passed)';tx.append(sm);
+    if(l.ok)li.className='ok';li.append(tx);return li}));
+  $('results').hidden=false;$('results').querySelector('.in').scrollTop=0;
+}
+$('quit').onclick=()=>{if(phase==='word')log.push({w:word,ok:null});if(log.length)return results();stop();stage.hidden=true};
+$('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
+$('now').onclick=()=>{if(phase==='wait'){manual=true;setPhase('count')}};
+addEventListener('keydown',e=>{
+  if(stage.hidden)return;
+  if(e.key==='ArrowDown')answer(true);else if(e.key==='ArrowUp')answer(false);else if(e.key==='Escape')$('quit').click();else return;
+  e.preventDefault();
+});
+
+/* Lay the word out sideways even when the phone is locked to portrait, and make it as big as fits */
+function place(){
+  const c=getComputedStyle(stage),[t,rt,b,l]=['Top','Right','Bottom','Left'].map(k=>parseFloat(c['padding'+k])||0);
+  const W=innerWidth-l-rt,H=innerHeight-t-b,turn=mode==='tilt'&&H>W?side:0;
+  box.style.left=l+W/2+'px';box.style.top=t+H/2+'px';
+  box.style.width=(turn?H:W)+'px';box.style.height=(turn?W:H)+'px';box.style.transform=`translate(-50%,-50%) rotate(${turn}deg)`;fit();
+}
+function fit(){
+  const w=$('word'),b=w.firstElementChild;let lo=18,hi=240;
+  while(hi-lo>1){const m=(lo+hi)/2;b.style.fontSize=m+'px';b.scrollWidth<=w.clientWidth&&b.offsetHeight<=w.clientHeight?lo=m:hi=m}
+  b.style.fontSize=lo+'px';
+}
+function say(t,h){$('word').firstElementChild.textContent=t;if(h!==undefined)$('hint').textContent=h;place()}
+addEventListener('resize',()=>{if(!stage.hidden)place()});
+document.fonts?.ready.then(()=>{if(!stage.hidden)fit()});
+
+if(!touch||!('DeviceOrientationEvent'in window)){tilt='none';mode='tap'}
+$('share').onclick=async()=>{
+  const b=$('share');
+  if(navigator.share)return navigator.share({title:'Boojho to Jaanein',text:'The Pakistani forehead guessing game',url:LINK}).catch(()=>{});
+  try{await navigator.clipboard.writeText(LINK);b.textContent='Link copied'}catch{b.textContent=LINK}
+};
+}
+</script>
+</body>
+</html>
