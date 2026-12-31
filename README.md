@@ -4,7 +4,7 @@
 
 A Pakistani forehead guessing game for your phone. Hold the phone to your forehead while your friends give you clues. Tilt down if you get it, tilt up to pass.
 
-There are 2,191 cards in 14 categories: cricket, history and legends, food and drink, places, famous names, dramas, films and TV, music, everyday life, brands and ads, sayings and memes, childhood and school, shaadi and festivals, Naseebo Lal and the stage, and Andar ki baat. "Everything" mixes them all.
+There are 2,055 cards in 13 categories: cricket, history and legends, food and drink, places, famous names, dramas, films and TV, music, everyday life, brands and ads, sayings and memes, childhood and school, shaadi and festivals, and Andar ki baat. "Everything" mixes them all.
 
 ## How it works
 
