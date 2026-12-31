@@ -117,49 +117,64 @@ header p{max-width:36ch;margin:8px auto 0;text-align:center;text-wrap:balance}
 
 <dialog id="sheet" aria-labelledby="dname">
 <style>
-#sheet{border:0;padding:20px max(18px,4vw) max(22px,env(safe-area-inset-bottom));margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:94dvh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:24px 24px 0 0}
-@media(min-width:620px){#sheet{margin:auto;border-radius:24px;padding:24px 28px}}
+#sheet{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:94dvh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:24px 24px 0 0}
+@media(min-width:620px){#sheet{margin:auto;border-radius:24px}}
 #sheet::backdrop{background:#2b0a1cc4}
 #sheet :focus-visible{outline-color:var(--ink)}
-#sheet form{display:grid;gap:14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top h2{font-size:32px}
-#dleft{display:flex;align-items:center;flex-wrap:wrap;font-weight:700;font-size:16px}
-#dleft button{min-height:44px;margin:-9px 0;padding:0 10px;background:none;color:var(--pink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.x{width:44px;height:44px;border-radius:50%;background:none;display:grid;place-items:center;flex:none}
-.x::before{content:"";width:22px;height:22px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;text-align:center;font-weight:700;font-size:15px;line-height:1.2}
-.how li{display:grid;gap:6px;justify-items:center;align-content:start}
-.how svg{width:100%;border-radius:12px;background:var(--teal)}
-.how li:nth-child(2) svg{background:var(--go)}.how li:nth-child(3) svg{background:var(--pass)}
-fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}
-legend{float:left;padding:0;font-weight:700}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#f0dcb4;border-radius:12px;padding:4px}
-.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:700;cursor:pointer}
-.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.seg label:has(:checked){background:var(--ink);color:var(--cream)}
+.top{position:relative;display:flex;align-items:center;gap:14px;padding:22px 22px 20px;background:var(--tile,var(--sun));color:var(--tint,var(--ink))}
+.top::before{content:"";position:absolute;inset:8px 8px 6px;border:3px dotted currentColor;border-radius:18px 18px 10px 10px;opacity:.5;pointer-events:none}
+.top::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:12px;background:radial-gradient(circle at 50% 0,var(--tile,var(--sun)) 11px,transparent 11.5px) 50% 0/24px 12px repeat-x}
+.top>div{flex:1}
+.top h2{font-size:30px;text-wrap:balance}
+#badge svg{display:block;width:60px;height:60px;padding:7px;border-radius:50%;background:var(--cream);color:var(--ink)}
+#dleft{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;font-weight:700;font-size:16px}
+#dleft button{min-height:44px;margin:-9px 0;padding:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;position:relative}
+#sheet .top :focus-visible{outline-color:currentColor}
+.x{position:relative;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;flex:none;padding:0}
+.x::before{content:"";width:17px;height:17px;background:linear-gradient(45deg,transparent 43%,currentColor 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,currentColor 43% 57%,transparent 57%)}
+.body{display:grid;gap:14px;padding:28px max(18px,4vw) max(24px,env(safe-area-inset-bottom))}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.how li{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;background:var(--teal);color:var(--cream);text-align:center;font-weight:700;font-size:16px;line-height:1.15}
+.how li:nth-child(2){background:var(--go)}.how li:nth-child(3){background:var(--pass)}
+.how svg{display:block;width:100%}
+.how span{display:grid;place-items:center;padding:7px 4px 8px;background:#2b0a1c40}
+.arrow{fill:none;stroke:var(--sun);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:12px}
+.row>b{flex:none;width:82px;font:700 17px/1.2 var(--body)}
+.seg{flex:1;display:flex;gap:4px;padding:4px;border-radius:14px;background:#f0dcb4}
+.seg label{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label:has(:checked){background:var(--teal);color:var(--cream);box-shadow:0 3px 0 #004a50}
 .seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
-#note{font-size:16px;line-height:1.35}
-.big{min-height:58px;border-radius:16px;background:var(--red);color:var(--cream);font:400 26px var(--show)}
+#note{font-size:16px;line-height:1.35;text-align:center;text-wrap:balance}
+.big{position:relative;width:100%;min-height:68px;margin-bottom:5px;border-radius:18px;background:var(--red);color:var(--cream);font:400 28px var(--show);box-shadow:0 5px 0 #8c1026}
+.big::before{content:"";position:absolute;inset:6px;border:3px dotted currentColor;border-radius:13px;opacity:.5;pointer-events:none}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8c1026}
+#sheet[open]{animation:rise .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+@media(max-width:385px){.how li{font-size:14.500px}.how span{padding-inline:2px}}
+@media(max-height:620px){.body{gap:9px;padding-top:20px;padding-bottom:10px}.top{padding-block:14px 12px}.top h2{font-size:25px}#badge svg{width:46px;height:46px}.how svg{height:62px}.how span{padding-block:4px 5px}.seg label{min-height:44px}.seg{padding:3px 3px 5px}.big{min-height:54px;font-size:25px}}
 #copy{min-height:48px;border-radius:12px;background:var(--teal);color:var(--cream);font-weight:700}
 #link{font:16px var(--body);width:100%;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
 </style>
 <form method="dialog">
-<div class="top"><div><h2 id="dname">Cricket</h2><p id="dleft"><span role="status"></span><button type="button" id="dwipe"></button></p></div><button class="x" value="close" aria-label="Close"></button></div>
+<div class="top"><span id="badge" aria-hidden="true"></span><div><h2 id="dname">Cricket</h2><p id="dleft"><span role="status"></span><button type="button" id="dwipe"></button></p></div><button class="x" value="close" aria-label="Close"></button></div>
+<div class="body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="hd"><path d="M34 74c0-10 6-14 14-14s16 4 16 14z" fill="#ffb61a"/><path d="M42 54h12v12H42z" fill="#b9774a"/><circle cx="48" cy="40" r="18" fill="#c98a5b"/><path d="M65 38l6 8-7 1z" fill="#c98a5b"/><path d="M30 44c-4-18 6-26 19-26 8 0 13 3 15 8-10-1-18 2-22 8-1 6-5 9-12 10z" fill="#2b0a1c"/><circle cx="58" cy="41" r="2.400" fill="#2b0a1c"/><path d="M56 51q5 1 8-2" stroke="#2b0a1c" stroke-width="2.400" fill="none" stroke-linecap="round"/><rect x="65" y="8" width="8" height="28" rx="3" fill="#2b0a1c"/><rect x="71" y="11" width="3" height="22" rx="1.500" fill="#fff4dc"/></g></defs></svg>
 <ul class="how" id="howtilt">
-<li><svg viewBox="0 0 110 78" aria-hidden="true"><use href="#hd"/></svg>Sideways on your forehead</li>
-<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(38 48 62)"><use href="#hd"/></g></svg>Tilt down: got it</li>
-<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(-34 48 62)"><use href="#hd"/></g></svg>Tilt up: pass</li>
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><use href="#hd"/></svg><span>Hold sideways</span></li>
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(38 48 62)"><use href="#hd"/></g><path class="arrow" d="M16 26v26M7 43l9 9 9-9"/></svg><span>Down: got it</span></li>
+<li><svg viewBox="0 0 110 78" aria-hidden="true"><g transform="rotate(-34 48 62)"><use href="#hd"/></g><path class="arrow" d="M92 52V26M83 35l9-9 9 9"/></svg><span>Up: pass</span></li>
 </ul>
 <p id="howtap" hidden>The person giving clues holds the phone, sees the word and taps Correct or Pass. The guesser doesn't look.</p>
-<fieldset><legend>Answer by</legend><div class="seg"><label><input type="radio" name="mode" id="m-tilt" value="tilt">Tilt</label><label><input type="radio" name="mode" id="m-tap" value="tap">Tap</label></div></fieldset>
-<fieldset><legend>Round</legend><div class="seg"><label><input type="radio" name="secs" id="s-60" value="60">60 sec</label><label><input type="radio" name="secs" id="s-90" value="90">90 sec</label><label><input type="radio" name="secs" id="s-120" value="120">2 min</label></div></fieldset>
-<fieldset><legend>Sound</legend><div class="seg"><label><input type="radio" name="snd" id="n-on" value="1">On</label><label><input type="radio" name="snd" id="n-off" value="">Off</label></div></fieldset>
+<div class="row"><b id="g1">Answer by</b><div class="seg" role="radiogroup" aria-labelledby="g1"><label><input type="radio" name="mode" id="m-tilt" value="tilt">Tilt</label><label><input type="radio" name="mode" id="m-tap" value="tap">Tap</label></div></div>
+<div class="row"><b id="g2">Round</b><div class="seg" role="radiogroup" aria-labelledby="g2"><label><input type="radio" name="secs" id="s-60" value="60">60 sec</label><label><input type="radio" name="secs" id="s-90" value="90">90 sec</label><label><input type="radio" name="secs" id="s-120" value="120">2 min</label></div></div>
+<div class="row"><b id="g3">Sound</b><div class="seg" role="radiogroup" aria-labelledby="g3"><label><input type="radio" name="snd" id="n-on" value="1">On</label><label><input type="radio" name="snd" id="n-off" value="">Off</label></div></div>
 <p id="note" role="status"></p>
 <button type="button" id="copy" hidden>Copy link for Safari</button>
 <input id="link" hidden readonly aria-label="Link to this game">
 <button type="button" class="big" id="start">Start</button>
+</div>
 </form>
 </dialog>
 
@@ -282,7 +297,7 @@ function counts(){
   $('played').firstElementChild.textContent=allBack?'All the cards are back.':gone===1?'1 card played. It stays hidden for 24 hours.':num(gone)+' cards played. They stay hidden for 24 hours.';
   $('wipe').textContent=allBack?'Undo':'Reset all';
   const n=deck.cards.length,f=fresh(deck).length,back=undo?.id===deck.id;
-  $('dleft').firstElementChild.textContent=back?`All ${num(n)} cards are back`:f===n?num(n)+' cards':!f?`You've played all ${num(n)} cards`:f<15?`Only ${f} card${f===1?'':'s'} left`:`${num(f)} of ${num(n)} cards left`;
+  $('dleft').firstElementChild.textContent=back?`All ${num(n)} cards are back`:f===n?num(n)+' cards':!f?`You've played all ${num(n)} cards`:f<15?`Only ${f} card${f===1?'':'s'} left`:`${num(f)} of ${num(n)} left`;
   $('dwipe').hidden=!back&&(f===n||!f);$('dwipe').textContent=back?'Undo':deck===mix?'Reset all':'Reset deck';
   $('start').textContent=f?'Start':'Reset and start';
 }
@@ -298,6 +313,8 @@ document.addEventListener('visibilitychange',lookAgain);addEventListener('pagesh
 /* Deck sheet */
 function openSheet(id,msg){
   deck=find(id);$('dname').textContent=deck.name;
+  const tile=document.querySelector(`[data-d="${deck.id}"]`),look=getComputedStyle(tile);      // the panel wears the tile's own paint
+  sheet.style.setProperty('--tile',look.backgroundColor);sheet.style.setProperty('--tint',look.color);$('badge').innerHTML=tile.querySelector('svg').outerHTML;
   $('s-'+secs).checked=true;$(sound?'n-on':'n-off').checked=true;
   counts();setMode(mode,msg);if(!sheet.open)sheet.showModal();
 }
